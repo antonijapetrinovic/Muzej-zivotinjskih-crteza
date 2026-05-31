@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Muzej Životinjskih Crteža"
+version = "1.0.0"
+id = "artifacts/muzej"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18432
+
+[services.development]
+run = "pnpm --filter @workspace/muzej run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/muzej", "run", "build" ]
+publicDir = "artifacts/muzej/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18432"
+BASE_PATH = "/"

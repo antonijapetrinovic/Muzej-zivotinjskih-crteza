@@ -1,0 +1,97 @@
+Izradi kompletnu web aplikaciju na HRVATSKOM JEZIKU koja se zove 
+"Muzej Životinjskih Crteža" - dječja igra bojanja s ekonomskim sustavom.
+
+## POČETNI EKRAN (LANDING PAGE):
+- Cijela pozadina početnog ekrana je DŽUNGLA:
+  * Animirano lišće koje se ljulja lijevo-desno u CSS animaciji
+  * Slojevi džungle: tamnozeleni pod, srednji sloj s grmovima,
+    prednji sloj s velikim listovima koji vise s vrha ekrana
+  * Tropsko drveće sa strane (palme, banane, paprat)
+  * Lagana magla/izmaglica pri dnu ekrana (bijeli gradient)
+  * Životinjske oči koje trepću u džungli u pozadini (2-3 para očiju)
+  * Zvuci džungle opcijski gumb (ptice, vjetar)
+
+- NASLOV "Muzej Životinjskih Crteža":
+  * Boja: zelena (#2d8a2d ili tamnije) s efektom svjetlucanja
+  * Font: veliki, maštovit, kao da je napisan bojom na platnu
+  * Animacija: lagano poskakivanje ili pulsiranje naslova
+  * Zelena sjena oko slova (text-shadow višeslojni)
+  * Lisnata dekoracija sa strane naslova (🌿 ili SVG listovi)
+
+- SLIKA KISTA I PALETE ispod naslova:
+  * Nacrtaj SVG ilustraciju: kist i paleta boja zajedno
+  * Paleta ima 6 okruglih mrlja boja (crvena, žuta, plava,
+    zelena, narančasta, ljubičasta)
+  * Kist je nakošen preko palete, s bojom na vrhu
+  * Animacija: kist se lagano ljulja kao da netko slika
+  * Ispod slike mali tekst: "Postani umjetnik džungle!"
+
+- GUMB "UĐI U MUZEJ":
+  * Veliki zeleni gumb s okvirom od lišća
+  * Hover efekt: gumb raste i mijenja boju
+  * Animacija pritiska
+
+## OSNOVNA IDEJA:
+Igrač je umjetnik koji bojanjem crteža životinja puni vlastiti muzej.
+Cilj je skupiti sve palete i napuniti muzej što ljepšim crtežima. Gumb trgovina - korisnik može kupovati nove životinje. Za svaki obojani crtež se dobiju novčići. Korisnik na taj način skuplja novčiće i kupuje nove životinje. U Muzeju se nalazi 100 različitih životinja. Dok se boja, sa desne strane se pojavljuju i zanimljivosti o toj životinji na hrvatskom jeziku. Ovo je api: https://factfacts.com/api.php?cat=animal&utm_source=chatgpt.com
+
+## SUSTAV BOJANJA:
+- Canvas sučelje s alatom za popunjavanje bojom (flood-fill)
+- Igrač počinje s 3 besplatne životinje za bojanje
+- Završavanjem bojanja igrač dobiva 10 novčića
+- Animacija: "+10 novčića!" iskače na ekranu pri završetku
+- Gumb "Izloži u muzej" nakon završenog crteža
+
+## TRGOVINA SA ŽIVOTINJAMA:
+- Nakon zarađivanja novčića, igrač kupuje nove crteže životinja
+- Cijene između 15–30 novčića po crtežu
+- Najmanje 100 životinja: lav, slon, dupin, leptir, sova, lisica,
+  pingvin, tigar, jednorog, zmaj, kornjača, papiga
+- Novčići istaknuto prikazani na ekranu cijelo vrijeme
+
+## MUZEJ (GALERIJA):
+- Poseban ekran "Moj Muzej" koji izgleda kao muzejska dvorana
+- Završeni crteži prikazani kao uokvirene slike na zidu muzeja
+- Svaka slika ima naziv životinje i datum nastanka ispod okvira
+- Muzej ima ukrasne detalje: pod od parketa, zidovi s tapetom,
+  reflektori koji osvjetljavaju slike
+- Prikazuje se ukupan broj posjetitelja muzeja
+
+## SUSTAV DAROVA I PALETA:
+Za svakih 20 obojanih crteža, otključava se nova paleta.
+0 crteža -  Drvena paleta – 8 osnovnih boja (početna, izgled drva)
+20 crteža -  Limena paleta – 16 boja (metalni izgled)
+40 crteža - Akvarel paleta – 24 boje + klizač prozirnosti (vodene mrlje)
+60 crteža -  Uljana paleta – 32 boje + opcije veličine kista (kapi ulja)
+80 crteža - Zlatna paleta – 48 boja + efekt sjaja na canvasu (zlatni sjaj)
+100 crteža - Kristalna paleta – 64 boje + alat za gradijent + animacija
+   iskričavih zvjezdica pri bojanju (kristalni/stakleni izgled)
+
+Svaka paleta mora vizualno izgledati drugačije u CSS-u.
+Ako igrač ima sve palete, dar donosi 25 bonus novčića.
+
+## TEHNIČKI ZAHTJEVI:
+- Čisti HTML, CSS, JavaScript (bez frameworka)
+- SVG putanje za crteže životinja (zbog flood-fill alata)
+- LocalStorage za spremanje: novčići, otključane životinje,
+  trenutna paleta, galerija muzeja
+- Responzivan dizajn, prilagođen mobitelu
+- Web Audio API za zvukove: novčić, dar, kist, posjetitelj
+
+## DIZAJN I UGOĐAJ:
+- Veseli, šareni dizajn prilagođen djeci
+- Muzejska atmosfera: elegantni okviri za slike, zlatni detalji
+- Veliki gumbi koje je lako kliknuti
+- Glatke animacije za sve interakcije
+- Prikaz naziva i teksture trenutne palete u panelu za boje
+- Navigacija: "Bojanje" | "Muzej" | "Trgovina" | "Palete"
+
+## EKRANI APLIKACIJE:
+1. POČETNI EKRAN – džungla pozadina, zeleni naslov, SVG kist i paleta
+2. BOJANJE – canvas + paleta boja + životinja za bojanje
+3. MUZEJ – muzejska dvorana s izloženim crtežima
+4. TRGOVINA – kupovina novih životinja za bojanje
+5. PALETE – prikaz svih paleta, koje su otključane/zaključane
+
+Izradi kompletnu aplikaciju u jednoj HTML datoteci.
+Sav tekst mora biti na hrvatskom jeziku.

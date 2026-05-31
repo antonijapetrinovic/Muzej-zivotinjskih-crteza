@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Muzej Životinjskih Crteža</title>
+<meta name="description" content="Dječja igra bojanja životinja s muzejom i ekonomskim sustavom"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;overflow-x:hidden;background:#1a4a1a;user-select:none;-webkit-user-select:none}
+:root{--green:#2d8a2d;--darkgreen:#1a5c1a;--lightgreen:#4db84d;--gold:#ffd700;--brown:#8B4513;--cream:#fffde7}
+
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:linear-gradient(180deg,rgba(10,30,10,0.97),rgba(10,30,10,0.92));
+  display:flex;align-items:center;justify-content:space-between;padding:7px 14px;
+  border-bottom:2px solid var(--green);backdrop-filter:blur(6px);gap:8px}
+#nav.hidden{display:none}
+.nav-title{color:var(--gold);font-size:13px;font-weight:800;white-space:nowrap}
+.nav-coins{background:rgba(255,215,0,0.12);border:2px solid var(--gold);border-radius:20px;
+  padding:4px 12px;color:var(--gold);font-weight:800;font-size:14px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.nav-btns{display:flex;gap:5px;flex-wrap:nowrap}
+.nav-btn{background:var(--darkgreen);border:2px solid var(--lightgreen);color:#fff;
+  border-radius:16px;padding:4px 10px;cursor:pointer;font-size:11px;font-weight:700;transition:all .15s;white-space:nowrap}
+.nav-btn:hover{background:var(--green)}
+.nav-btn.active-nav{background:var(--green);border-color:var(--gold);color:var(--gold)}
+
+/* LANDING */
+#screen-landing{position:relative;background:linear-gradient(180deg,#071407 0%,#0d2b0d 20%,#1a4a1a 50%,#2d6e2d 80%,#1a4a1a 100%);
+  flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.jungle-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+
+/* Hanging leaves */
+.leaf{position:absolute;font-size:44px;animation:leafSway 3s ease-in-out infinite;transform-origin:top center;line-height:1}
+@keyframes leafSway{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+
+/* Eye pairs */
+.eyes-pair{position:absolute;display:flex;gap:22px}
+.eye-glow{width:13px;height:13px;border-radius:50%;animation:blink 5s ease-in-out infinite;box-shadow:0 0 12px currentColor}
+@keyframes blink{0%,88%,100%{transform:scaleY(1);opacity:1}93%{transform:scaleY(0.08);opacity:.4}}
+
+.jungle-mist{position:absolute;bottom:0;left:0;right:0;height:140px;
+  background:linear-gradient(0deg,rgba(255,255,255,0.06),transparent);pointer-events:none}
+
+/* Trees */
+.jungle-tree{position:absolute;bottom:0;pointer-events:none}
+
+.landing-content{position:relative;z-index:10;text-align:center;padding:80px 24px 48px}
+
+.landing-title{
+  font-size:clamp(26px,6.5vw,54px);font-weight:900;
+  color:#2d8a2d;line-height:1.1;margin-bottom:6px;
+  text-shadow:0 0 24px rgba(45,138,45,0.9),0 0 48px rgba(45,138,45,0.5),2px 3px 6px rgba(0,0,0,0.9);
+  animation:titlePulse 2.8s ease-in-out infinite}
+@keyframes titlePulse{
+  0%,100%{text-shadow:0 0 24px rgba(45,138,45,0.9),0 0 48px rgba(45,138,45,0.5),2px 3px 6px rgba(0,0,0,0.9)}
+  50%{text-shadow:0 0 36px rgba(77,184,77,1),0 0 70px rgba(77,184,77,0.7),2px 3px 6px rgba(0,0,0,0.9)}}
+.leaf-deco{font-size:36px;display:inline-block;animation:leafSway 2.2s ease-in-out infinite;vertical-align:middle}
+
+.landing-subtitle{color:#90ee90;font-size:13px;margin-bottom:28px;letter-spacing:3px;text-transform:uppercase}
+
+.brush-svg-wrap{margin:0 auto 10px;width:210px;height:148px;animation:brushSway 2.2s ease-in-out infinite;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.6))}
+@keyframes brushSway{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-4px)}}
+.brush-caption{color:#90ee90;font-size:14px;font-style:italic;margin-bottom:32px;text-shadow:0 1px 3px rgba(0,0,0,0.8)}
+
+.enter-btn{
+  background:linear-gradient(145deg,#3da33d,var(--darkgreen));
+  border:3px solid var(--lightgreen);color:#fff;font-size:22px;font-weight:900;
+  padding:16px 52px;border-radius:50px;cursor:pointer;letter-spacing:1px;
+  box-shadow:0 6px 24px rgba(0,0,0,0.6),inset 0 2px 0 rgba(255,255,255,0.25);
+  transition:all .2s;position:relative}
+.enter-btn::before{content:'🌿';position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:22px}
+.enter-btn::after{content:'🌿';position:absolute;right:16px;top:50%;transform:translateY(-50%) scaleX(-1);font-size:22px}
+.enter-btn:hover{transform:scale(1.06);background:linear-gradient(145deg,#4db84d,var(--green));box-shadow:0 8px 30px rgba(0,0,0,0.7)}
+.enter-btn:active{transform:scale(0.97)}
+
+.sound-btn{margin-top:18px;background:transparent;border:2px solid rgba(144,238,144,0.35);
+  color:#90ee90;border-radius:20px;padding:8px 22px;cursor:pointer;font-size:13px;transition:all .2s}
+.sound-btn:hover{border-color:#90ee90;background:rgba(144,238,144,0.1)}
+
+/* COLORING */
+#screen-coloring{flex-direction:column;background:#0a1f0a;padding-top:52px}
+.coloring-layout{display:flex;flex:1;height:calc(100vh - 52px);overflow:hidden}
+
+.color-sidebar{width:124px;min-width:124px;background:rgba(0,0,0,0.5);border-right:2px solid var(--green);
+  padding:8px 7px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+.palette-display{background:rgba(45,138,45,0.18);border:2px solid var(--green);border-radius:8px;
+  padding:7px 6px;text-align:center;font-size:11px;color:var(--gold);font-weight:800}
+.palette-name-sub{font-size:9px;color:#90ee90;margin-top:2px}
+.colors-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.color-swatch{width:25px;height:25px;border-radius:5px;cursor:pointer;border:2px solid transparent;transition:all .12s}
+.color-swatch:hover{transform:scale(1.2);z-index:1;border-color:#fff}
+.color-swatch.selected{border:3px solid #fff;transform:scale(1.12);box-shadow:0 0 8px rgba(255,255,255,0.7)}
+.opacity-wrap{display:flex;flex-direction:column;gap:3px}
+.opacity-wrap label{font-size:9px;color:#90ee90}
+.opacity-slider{width:100%;cursor:pointer;accent-color:var(--green)}
+.brush-sizes{display:flex;gap:4px;flex-wrap:wrap}
+.brush-sz{width:28px;height:28px;background:rgba(255,255,255,0.08);border:2px solid rgba(144,238,144,0.3);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .18s}
+.brush-sz:hover{border-color:#90ee90}
+.brush-sz.selected{border-color:var(--gold);background:rgba(255,215,0,0.18)}
+.brush-sz span{background:#fff;border-radius:50%;display:block}
+.sidebar-tools{display:flex;gap:4px;margin-bottom:2px}
+.tool-btn{flex:1;background:rgba(255,255,255,0.07);border:2px solid rgba(144,238,144,0.28);
+  color:#90ee90;border-radius:6px;padding:4px 2px;font-size:9px;cursor:pointer;text-align:center;transition:all .18s;line-height:1.4}
+.tool-btn:hover{border-color:#90ee90;background:rgba(144,238,144,0.14)}
+.tool-btn.selected{border-color:var(--gold);color:var(--gold);background:rgba(255,215,0,0.1)}
+.undo-btn{background:rgba(255,255,255,0.07);border:2px solid rgba(144,238,144,0.28);
+  color:#90ee90;border-radius:6px;padding:4px;font-size:10px;cursor:pointer;text-align:center;transition:all .18s;width:100%}
+.undo-btn:hover{border-color:#90ee90}
+.progress-wrap{margin-top:auto}
+.progress-label{font-size:9px;color:#90ee90;margin-bottom:3px;text-align:center}
+.progress-bar{height:7px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--lightgreen));border-radius:4px;transition:width .3s}
+
+.canvas-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:8px;overflow:hidden;min-width:0}
+.animal-name-bar{color:var(--gold);font-size:13px;font-weight:800;margin-bottom:6px;text-align:center}
+.canvas-wrap{background:#fff;border-radius:10px;box-shadow:0 0 24px rgba(0,0,0,0.6);position:relative;overflow:hidden;cursor:crosshair}
+#drawing-canvas{display:block;touch-action:none}
+.canvas-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+.canvas-btn{padding:7px 15px;border-radius:20px;border:none;font-size:12px;font-weight:800;cursor:pointer;transition:all .18s}
+.canvas-btn.primary{background:var(--green);color:#fff;border:2px solid var(--lightgreen)}
+.canvas-btn.primary:hover{background:var(--lightgreen)}
+.canvas-btn.secondary{background:rgba(255,255,255,0.08);color:#90ee90;border:2px solid var(--green)}
+.canvas-btn.secondary:hover{background:rgba(255,255,255,0.14)}
+
+.facts-panel{width:188px;min-width:188px;background:rgba(0,0,0,0.45);border-left:2px solid var(--green);
+  padding:10px;display:flex;flex-direction:column;gap:7px;overflow-y:auto}
+.facts-title{color:var(--gold);font-size:11px;font-weight:800;border-bottom:1px solid var(--green);padding-bottom:4px}
+.fact-item{background:rgba(45,138,45,0.14);border-left:3px solid var(--lightgreen);
+  padding:7px 8px;border-radius:4px;font-size:10px;color:#c8f0c8;line-height:1.55}
+.fact-loading{color:#90ee90;font-size:10px;font-style:italic}
+
+/* MUSEUM */
+#screen-museum{flex-direction:column;background:linear-gradient(180deg,#2a1508 0%,#3d2010 40%,#2a1508 100%);padding-top:52px}
+.museum-hall{padding:18px;overflow-y:auto;min-height:calc(100vh - 52px)}
+.museum-header{text-align:center;margin-bottom:20px}
+.museum-title-text{font-size:28px;font-weight:900;color:var(--gold);text-shadow:2px 2px 6px rgba(0,0,0,0.6)}
+.museum-stats{display:flex;gap:14px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.museum-stat{background:rgba(0,0,0,0.35);border:1px solid var(--gold);border-radius:8px;padding:5px 14px;color:var(--gold);font-size:12px}
+.museum-wall{background:linear-gradient(180deg,#c4a882,#d4b892 40%,#b8966a);border-radius:10px;padding:20px;
+  box-shadow:inset 0 0 30px rgba(0,0,0,0.3);position:relative}
+.museum-floor{height:38px;background:repeating-linear-gradient(90deg,#8B4513 0,#8B4513 58px,#a0522d 58px,#a0522d 60px);
+  border-radius:0 0 8px 8px;box-shadow:0 4px 10px rgba(0,0,0,0.4)}
+.museum-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px}
+.museum-frame{background:#231008;border:6px solid #8B4513;border-radius:4px;
+  box-shadow:0 0 0 2px #c8a060,0 8px 22px rgba(0,0,0,0.55),inset 0 0 8px rgba(0,0,0,0.4);
+  overflow:hidden;cursor:pointer;transition:transform .18s;position:relative}
+.museum-frame:hover{transform:scale(1.04)}
+.spotlight{position:absolute;top:-36px;left:50%;transform:translateX(-50%);width:4px;height:36px;
+  background:linear-gradient(180deg,rgba(255,255,160,0.7),transparent);box-shadow:0 0 18px 8px rgba(255,255,160,0.2)}
+.frame-img{width:100%;height:118px;object-fit:contain;background:#fffde7;display:block}
+.frame-label{background:#231008;padding:6px 8px;text-align:center}
+.frame-name{color:var(--gold);font-size:11px;font-weight:800}
+.frame-date{color:#a0826d;font-size:9px;margin-top:2px}
+.museum-empty{text-align:center;padding:40px;color:#a0826d;font-size:15px;line-height:1.7}
+.visitor-count{position:fixed;bottom:16px;right:16px;background:rgba(0,0,0,0.75);
+  border:2px solid var(--gold);border-radius:12px;padding:7px 14px;color:var(--gold);font-size:12px;z-index:100}
+
+/* SHOP */
+#screen-shop{flex-direction:column;background:linear-gradient(180deg,#071407,#0f1f0f);padding-top:52px}
+.shop-inner{padding:14px;overflow-y:auto;min-height:calc(100vh - 52px)}
+.shop-header{text-align:center;margin-bottom:18px}
+.shop-title{font-size:26px;font-weight:900;color:var(--gold)}
+.shop-subtitle{color:#90ee90;font-size:12px;margin-top:4px}
+.shop-category-label{color:var(--gold);font-size:13px;font-weight:800;margin:14px 0 7px;
+  border-bottom:1px solid var(--green);padding-bottom:4px;display:flex;align-items:center;gap:6px}
+.shop-grid-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:10px;margin-bottom:4px}
+.shop-item{background:rgba(45,138,45,0.09);border:2px solid var(--darkgreen);border-radius:12px;
+  padding:10px;text-align:center;cursor:pointer;transition:all .18s;position:relative}
+.shop-item:hover:not(.owned):not(.no-coins){border-color:var(--lightgreen);background:rgba(45,138,45,0.2);transform:translateY(-2px)}
+.shop-item.owned{border-color:var(--gold);background:rgba(255,215,0,0.07);cursor:default}
+.shop-item.no-coins{opacity:.52;cursor:not-allowed}
+.shop-item-svg{width:76px;height:76px;margin:0 auto 7px;display:block;background:#fffde7;border-radius:8px}
+.shop-item-name{color:#c8f0c8;font-size:11px;font-weight:700;margin-bottom:5px}
+.shop-item-price{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--gold);font-size:12px;font-weight:800}
+.shop-item-owned-badge{color:var(--gold);font-size:11px}
+
+/* PALETTES */
+#screen-palettes{flex-direction:column;background:linear-gradient(180deg,#07070f,#12122a);padding-top:52px}
+.palettes-inner{padding:14px;overflow-y:auto;min-height:calc(100vh - 52px)}
+.palettes-title{font-size:26px;font-weight:900;color:var(--gold);text-align:center;margin-bottom:4px}
+.palettes-subtitle{color:#90ee90;font-size:12px;text-align:center;margin-bottom:18px}
+.palette-card{border-radius:14px;padding:16px;margin-bottom:14px;position:relative;overflow:hidden}
+.palette-card.unlocked{border:2px solid var(--gold);background:rgba(255,215,0,0.05)}
+.palette-card.locked{border:2px solid #3a3a3a;background:rgba(0,0,0,0.35);opacity:.65}
+.palette-card-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.palette-card-icon{font-size:32px}
+.palette-card-info h3{font-size:16px;font-weight:800;margin-bottom:2px}
+.palette-card-info p{font-size:10px;opacity:.75}
+.palette-card.unlocked .palette-card-info h3{color:var(--gold)}
+.palette-card.locked .palette-card-info h3{color:#888}
+.palette-card.locked .palette-card-info p{color:#555}
+.palette-colors-row{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.p-color{width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,255,255,0.25)}
+.palette-lock-badge{position:absolute;top:12px;right:12px;font-size:20px;color:#555}
+.palette-active-badge{background:var(--green);color:#fff;font-size:10px;font-weight:800;
+  padding:2px 8px;border-radius:10px;position:absolute;top:12px;right:12px}
+.palette-unlock-req{font-size:10px;color:#f39c12;margin-top:4px}
+.use-palette-btn{background:var(--green);border:none;color:#fff;font-size:11px;font-weight:800;
+  padding:6px 14px;border-radius:18px;cursor:pointer;transition:all .18s}
+.use-palette-btn:hover{background:var(--lightgreen)}
+
+/* TOAST */
+#toast-wrap{position:fixed;top:66px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.toast{background:rgba(14,40,14,0.97);border:2px solid var(--lightgreen);border-radius:12px;
+  padding:9px 15px;color:#fff;font-size:13px;font-weight:700;
+  animation:toastIn .28s ease,toastOut .28s ease 2.72s forwards;max-width:250px;box-shadow:0 4px 15px rgba(0,0,0,0.5)}
+.toast.gold{border-color:var(--gold);color:var(--gold)}
+.toast.coins{border-color:var(--gold);background:rgba(40,30,0,0.97)}
+@keyframes toastIn{from{transform:translateX(110%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes toastOut{from{opacity:1}to{opacity:0;transform:translateX(110%)}}
+
+.coin-popup{position:fixed;font-size:22px;font-weight:900;color:var(--gold);pointer-events:none;z-index:9998;
+  text-shadow:0 2px 6px rgba(0,0,0,0.9);animation:coinFloat 1.6s ease forwards}
+@keyframes coinFloat{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-90px) scale(1.4)}}
+
+.sparkle{position:fixed;pointer-events:none;z-index:9997;font-size:16px;animation:sparkleFly 1s ease forwards}
+@keyframes sparkleFly{0%{opacity:1;transform:scale(0)}60%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(.5) translateY(-28px)}}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:2000;display:none;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:linear-gradient(145deg,#1a3a1a,#0a2010);border:3px solid var(--gold);border-radius:18px;
+  padding:26px;max-width:380px;width:90%;text-align:center;box-shadow:0 0 50px rgba(255,215,0,0.25)}
+.modal h2{color:var(--gold);font-size:22px;margin-bottom:12px}
+.modal p{color:#c8f0c8;font-size:14px;margin-bottom:22px;line-height:1.65;white-space:pre-line}
+.modal-btns{display:flex;gap:10px;justify-content:center}
+.modal-btn{padding:10px 24px;border-radius:20px;border:none;font-size:14px;font-weight:800;cursor:pointer;transition:all .18s}
+.modal-btn.primary{background:var(--green);color:#fff}
+.modal-btn.primary:hover{background:var(--lightgreen)}
+.modal-btn.secondary{background:rgba(255,255,255,0.08);color:#90ee90;border:2px solid var(--green)}
+
+/* Oil effect */
+.canvas-wrap.oil-effect::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 38%,rgba(255,255,255,0.06) 50%,transparent 62%);
+  pointer-events:none;animation:oilSheen 3.5s linear infinite}
+@keyframes oilSheen{0%{transform:translateX(-120%) skewX(-10deg)}100%{transform:translateX(120%) skewX(-10deg)}}
+
+@media(max-width:580px){
+  .color-sidebar{width:88px;min-width:88px}
+  .facts-panel{display:none}
+  .colors-grid{grid-template-columns:repeat(3,1fr)}
+  .color-swatch{width:22px;height:22px}
+  .brush-sz{width:24px;height:24px}
+  .canvas-btn{font-size:11px;padding:6px 11px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav" class="hidden">
+  <div class="nav-title">🎨 Muzej</div>
+  <div class="nav-coins">🪙 <span id="nav-coins">0</span></div>
+  <div class="nav-btns">
+    <button class="nav-btn" onclick="showScreen('coloring')">🖌 Bojanje</button>
+    <button class="nav-btn" onclick="showScreen('museum')">🏛 Muzej</button>
+    <button class="nav-btn" onclick="showScreen('shop')">🏪 Trgovina</button>
+    <button class="nav-btn" onclick="showScreen('palettes')">🎨 Palete</button>
+  </div>
+</nav>
+
+<div id="toast-wrap"></div>
+
+<!-- ========== LANDING PAGE ========== -->
+<div id="screen-landing" class="screen active">
+  <div class="jungle-bg">
+    <!-- Hanging leaves -->
+    <div class="leaf" style="top:-8px;left:1%;animation-duration:2.8s">🌿</div>
+    <div class="leaf" style="top:-12px;left:10%;animation-delay:.4s;font-size:52px">🍃</div>
+    <div class="leaf" style="top:-6px;left:22%;animation-delay:.9s;font-size:38px">🌿</div>
+    <div class="leaf" style="top:-10px;left:38%;animation-delay:1.4s;font-size:48px">🍃</div>
+    <div class="leaf" style="top:-8px;right:2%;animation-delay:.6s;font-size:50px">🌿</div>
+    <div class="leaf" style="top:-14px;right:14%;animation-delay:1.1s;font-size:40px">🍃</div>
+    <div class="leaf" style="top:-7px;right:28%;animation-delay:.2s;font-size:55px">🌿</div>
+    <div class="leaf" style="top:-10px;right:42%;animation-delay:1.7s;font-size:36px">🍃</div>
+    <!-- Ground plants -->
+    <div style="position:absolute;bottom:0;left:0;right:0;height:90px;background:linear-gradient(180deg,transparent,#0a1f0a)"></div>
+    <!-- Trees SVG -->
+    <svg class="jungle-tree" style="left:0;width:170px;height:260px;opacity:.75" viewBox="0 0 170 260">
+      <rect x="70" y="185" width="28" height="75" fill="#3d1f00"/>
+      <ellipse cx="84" cy="155" rx="62" ry="82" fill="#155215"/>
+      <ellipse cx="52" cy="178" rx="42" ry="62" fill="#0d3d0d"/>
+      <ellipse cx="118" cy="172" rx="48" ry="68" fill="#1a6b1a"/>
+    </svg>
+    <svg class="jungle-tree" style="right:0;width:170px;height:260px;opacity:.75" viewBox="0 0 170 260">
+      <rect x="72" y="185" width="28" height="75" fill="#3d1f00"/>
+      <ellipse cx="86" cy="155" rx="62" ry="82" fill="#155215"/>
+      <ellipse cx="52" cy="178" rx="42" ry="62" fill="#1a6b1a"/>
+      <ellipse cx="120" cy="172" rx="48" ry="68" fill="#0d3d0d"/>
+    </svg>
+    <!-- Animal eyes -->
+    <div class="eyes-pair" style="top:32%;left:6%;opacity:.55">
+      <div class="eye-glow" style="background:radial-gradient(circle,#ffff88,#ffaa00);color:#ffaa00"></div>
+      <div class="eye-glow" style="background:radial-gradient(circle,#ffff88,#ffaa00);color:#ffaa00;animation-delay:.12s"></div>
+    </div>
+    <div class="eyes-pair" style="top:48%;right:10%;opacity:.5">
+      <div class="eye-glow" style="background:radial-gradient(circle,#ff9999,#ff2200);color:#ff2200"></div>
+      <div class="eye-glow" style="background:radial-gradient(circle,#ff9999,#ff2200);color:#ff2200;animation-delay:.18s"></div>
+    </div>
+    <div class="eyes-pair" style="top:22%;left:52%;opacity:.4">
+      <div class="eye-glow" style="background:radial-gradient(circle,#aaffff,#00aaff);color:#00aaff"></div>
+      <div class="eye-glow" style="background:radial-gradient(circle,#aaffff,#00aaff);color:#00aaff;animation-delay:.08s"></div>
+    </div>
+    <div class="jungle-mist"></div>
+  </div>
+
+  <div class="landing-content">
+    <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:6px">
+      <span class="leaf-deco">🌿</span>
+      <h1 class="landing-title">Muzej Životinjskih Crteža</h1>
+      <span class="leaf-deco" style="animation-delay:1.1s">🌿</span>
+    </div>
+    <p class="landing-subtitle">Dječja igra bojanja</p>
+
+    <div class="brush-svg-wrap">
+      <svg viewBox="0 0 210 148" xmlns="http://www.w3.org/2000/svg">
+        <!-- Palette oval -->
+        <ellipse cx="108" cy="96" rx="78" ry="42" fill="#9b751a" stroke="#7a5a10" stroke-width="2.5"/>
+        <ellipse cx="130" cy="94" rx="16" ry="13" fill="#b08020"/>
+        <!-- Thumb hole -->
+        <ellipse cx="95" cy="108" rx="13" ry="9" fill="#7a5a10"/>
+        <!-- Color blobs -->
+        <circle cx="62" cy="84" r="11" fill="#e74c3c"/>
+        <circle cx="80" cy="74" r="11" fill="#f39c12"/>
+        <circle cx="100" cy="71" r="11" fill="#f1c40f"/>
+        <circle cx="120" cy="75" r="11" fill="#27ae60"/>
+        <circle cx="138" cy="84" r="11" fill="#2980b9"/>
+        <circle cx="148" cy="98" r="10" fill="#8e44ad"/>
+        <!-- Brush handle -->
+        <line x1="28" y1="18" x2="92" y2="78" stroke="#8B4513" stroke-width="9" stroke-linecap="round"/>
+        <line x1="28" y1="18" x2="92" y2="78" stroke="#a0522d" stroke-width="5.5" stroke-linecap="round"/>
+        <!-- Ferrule -->
+        <rect x="78" y="68" width="24" height="15" rx="4" fill="#c0c0c0" transform="rotate(-45 90 76)"/>
+        <!-- Bristles -->
+        <ellipse cx="19" cy="12" rx="11" ry="6" fill="#2980b9" transform="rotate(-45 19 12)"/>
+        <ellipse cx="16" cy="9" rx="8" ry="4" fill="#3498db" transform="rotate(-45 16 9)"/>
+        <ellipse cx="22" cy="15" rx="7" ry="3" fill="#1a6fa0" transform="rotate(-45 22 15)"/>
+      </svg>
+    </div>
+    <p class="brush-caption">✨ Postani umjetnik džungle! ✨</p>
+
+    <button class="enter-btn" onclick="enterGame()">UĐI U MUZEJ</button>
+    <br>
+    <button class="sound-btn" id="sound-toggle-btn" onclick="toggleSound()">🔇 Zvukovi: isključeni</button>
+  </div>
+</div>
+
+<!-- ========== COLORING SCREEN ========== -->
+<div id="screen-coloring" class="screen">
+  <div class="coloring-layout">
+    <div class="color-sidebar">
+      <div class="palette-display">
+        <div id="palette-display-name">🪵 Drvena</div>
+        <div class="palette-name-sub" id="palette-display-sub">8 boja</div>
+      </div>
+      <div id="colors-grid" class="colors-grid"></div>
+      <div id="opacity-section" style="display:none">
+        <div class="opacity-wrap">
+          <label>Prozirnost: <span id="opacity-val">100</span>%</label>
+          <input type="range" class="opacity-slider" id="opacity-slider" min="10" max="100" value="100"
+            oninput="updateOpacity(this.value)">
+        </div>
+      </div>
+      <div id="brush-section" style="display:none">
+        <div style="font-size:9px;color:#90ee90;margin-bottom:4px">Veličina kista:</div>
+        <div class="brush-sizes" id="brush-sizes">
+          <div class="brush-sz selected" onclick="setBrushSize(1)" title="Tanki"><span style="width:4px;height:4px"></span></div>
+          <div class="brush-sz" onclick="setBrushSize(2)" title="Srednji"><span style="width:8px;height:8px"></span></div>
+          <div class="brush-sz" onclick="setBrushSize(3)" title="Debeli"><span style="width:14px;height:14px"></span></div>
+          <div class="brush-sz" onclick="setBrushSize(4)" title="Extra"><span style="width:20px;height:20px"></span></div>
+        </div>
+      </div>
+      <div class="sidebar-tools">
+        <div class="tool-btn selected" id="tool-fill" onclick="setTool('fill')">🪣<br>Ispuni</div>
+        <div class="tool-btn" id="tool-brush" onclick="setTool('brush')">🖌<br>Kist</div>
+      </div>
+      <button class="undo-btn" onclick="undoLastAction()">↩ Poništi</button>
+      <div class="progress-wrap">
+        <div class="progress-label" id="progress-label">Popunjeno: 0%</div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="canvas-area">
+      <div class="animal-name-bar" id="current-animal-name">Odaberi životinju</div>
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="drawing-canvas" width="460" height="410"></canvas>
+      </div>
+      <div class="canvas-btns">
+        <button class="canvas-btn secondary" onclick="resetColoring()">🔄 Resetiraj</button>
+        <button class="canvas-btn secondary" onclick="showScreen('shop')">🐾 Kolekcija</button>
+        <button class="canvas-btn primary" id="exhibit-btn" onclick="exhibitDrawing()" style="display:none">🏛 Izloži!</button>
+      </div>
+    </div>
+
+    <div class="facts-panel">
+      <div class="facts-title">🔍 Zanimljivosti</div>
+      <div id="facts-container"><div class="fact-loading">Odaberi životinju...</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MUSEUM ========== -->
+<div id="screen-museum" class="screen">
+  <div class="museum-hall">
+    <div class="museum-header">
+      <div class="museum-title-text">🏛 Moj Muzej</div>
+      <div class="museum-stats">
+        <div class="museum-stat">🖼 Crteža: <strong id="museum-count">0</strong></div>
+        <div class="museum-stat">👥 Posjetitelja: <strong id="museum-visitors">0</strong></div>
+        <div class="museum-stat">🎨 Paleta: <strong id="museum-palettes">0</strong>/6</div>
+      </div>
+    </div>
+    <div class="museum-wall">
+      <div id="museum-grid" class="museum-grid">
+        <div class="museum-empty">Tvoj muzej je prazan.<br>Oboji prvu životinju i izloži je! 🎨</div>
+      </div>
+    </div>
+    <div class="museum-floor"></div>
+  </div>
+  <div class="visitor-count">👥 <span id="visitor-display">0</span> posjetitelja danas</div>
+</div>
+
+<!-- ========== SHOP ========== -->
+<div id="screen-shop" class="screen">
+  <div class="shop-inner">
+    <div class="shop-header">
+      <div class="shop-title">🏪 Trgovina Životinja</div>
+      <div class="shop-subtitle">Zaraduj novčiće bojanjem i kupuj nove životinje! 🪙</div>
+    </div>
+    <div id="shop-content"></div>
+  </div>
+</div>
+
+<!-- ========== PALETTES ========== -->
+<div id="screen-palettes" class="screen">
+  <div class="palettes-inner">
+    <div class="palettes-title">🎨 Palete Boja</div>
+    <div class="palettes-subtitle">Obojai više crteža i otključaj moćne palete!</div>
+    <div id="palettes-list"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h2 id="modal-title">🎉</h2>
+    <p id="modal-body"></p>
+    <div class="modal-btns">
+      <button class="modal-btn primary" id="modal-btn1" onclick="closeModal()">OK</button>
+      <button class="modal-btn secondary" id="modal-btn2" style="display:none" onclick="closeModal()">Zatvori</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================================================
+//  CONSTANTS
+// ================================================
+const CW=460, CH=410;
+
+// ================================================
+//  GAME STATE
+// ================================================
+const STATE = {
+  coins:0, unlockedAnimals:['lav','slon','dupin'],
+  completedDrawings:[], currentPalette:0, visitorsCount:0,
+  soundOn:false, currentAnimalId:null,
+  currentTool:'fill', currentColor:'#e74c3c',
+  currentOpacity:1.0, currentBrushSize:1
+};
+
+function saveState(){
+  try{ localStorage.setItem('muzej_v2',JSON.stringify({
+    coins:STATE.coins, unlockedAnimals:STATE.unlockedAnimals,
+    completedDrawings:STATE.completedDrawings.map(d=>({...d,imageData:undefined})),
+    currentPalette:STATE.currentPalette, visitorsCount:STATE.visitorsCount
+  })); }catch(e){}
+  // Save gallery separately (large data)
+  try{ localStorage.setItem('muzej_gallery',JSON.stringify(
+    STATE.completedDrawings.map(d=>({id:d.id,animalId:d.animalId,name:d.name,date:d.date,imageData:d.imageData}))
+  )); }catch(e){}
+}
+function loadState(){
+  try{
+    const s=localStorage.getItem('muzej_v2');
+    if(s){ const d=JSON.parse(s); Object.assign(STATE,d); }
+    const g=localStorage.getItem('muzej_gallery');
+    if(g){ STATE.completedDrawings=JSON.parse(g); }
+  }catch(e){}
+}
+
+// ================================================
+//  ANIMALS
+// ================================================
+const ANIMALS=[
+  {id:'lav',name:'Lav',price:0,cat:'Savana'},
+  {id:'slon',name:'Slon',price:0,cat:'Savana'},
+  {id:'dupin',name:'Dupin',price:0,cat:'More'},
+  {id:'leptir',name:'Leptir',price:15,cat:'Priroda'},
+  {id:'sova',name:'Sova',price:15,cat:'Šuma'},
+  {id:'lisica',name:'Lisica',price:15,cat:'Šuma'},
+  {id:'pingvin',name:'Pingvin',price:20,cat:'Arktik'},
+  {id:'tigar',name:'Tigar',price:20,cat:'Džungla'},
+  {id:'jednorog',name:'Jednorog',price:25,cat:'Bajka'},
+  {id:'zmaj',name:'Zmaj',price:25,cat:'Bajka'},
+  {id:'kornjaca',name:'Kornjača',price:15,cat:'Priroda'},
+  {id:'papiga',name:'Papiga',price:15,cat:'Džungla'},
+  {id:'zec',name:'Zec',price:15,cat:'Priroda'},
+  {id:'medvjed',name:'Medvjed',price:20,cat:'Šuma'},
+  {id:'vuk',name:'Vuk',price:20,cat:'Šuma'},
+  {id:'majmun',name:'Majmun',price:20,cat:'Džungla'},
+  {id:'zebra',name:'Zebra',price:20,cat:'Savana'},
+  {id:'zirafa',name:'Žirafa',price:20,cat:'Savana'},
+  {id:'nosorog',name:'Nosorog',price:20,cat:'Savana'},
+  {id:'hippo',name:'Nilski konj',price:20,cat:'Savana'},
+  {id:'gepard',name:'Gepard',price:25,cat:'Savana'},
+  {id:'rakun',name:'Rakun',price:20,cat:'Šuma'},
+  {id:'jelen',name:'Jelen',price:20,cat:'Šuma'},
+  {id:'kengur',name:'Kengur',price:20,cat:'Australija'},
+  {id:'koala',name:'Koala',price:20,cat:'Australija'},
+  {id:'krokodil',name:'Krokodil',price:25,cat:'Džungla'},
+  {id:'gusiter',name:'Gušter',price:15,cat:'Priroda'},
+  {id:'zaba',name:'Žaba',price:15,cat:'Priroda'},
+  {id:'riba',name:'Riba',price:15,cat:'More'},
+  {id:'hobotnica',name:'Hobotnica',price:20,cat:'More'},
+  {id:'morski_konj',name:'Morski konjić',price:20,cat:'More'},
+  {id:'morska_zvijezda',name:'Morska zvijezda',price:15,cat:'More'},
+  {id:'kit',name:'Kit',price:25,cat:'More'},
+  {id:'morski_pas',name:'Morski pas',price:25,cat:'More'},
+  {id:'krab',name:'Rak',price:15,cat:'More'},
+  {id:'ptica',name:'Ptica pjevica',price:15,cat:'Priroda'},
+  {id:'orao',name:'Orao',price:20,cat:'Priroda'},
+  {id:'flamingo',name:'Flamingo',price:20,cat:'Egzotika'},
+  {id:'tukan',name:'Tukan',price:20,cat:'Egzotika'},
+  {id:'kameleon',name:'Kameleon',price:20,cat:'Egzotika'},
+  {id:'panda',name:'Panda',price:20,cat:'Azija'},
+  {id:'grifon',name:'Grifon',price:30,cat:'Bajka'},
+  {id:'fenikas',name:'Feniks',price:30,cat:'Bajka'},
+  {id:'pelikan',name:'Pelikan',price:15,cat:'More'},
+  {id:'tjulenj',name:'Tjulenj',price:20,cat:'Arktik'},
+  {id:'sob',name:'Sob',price:20,cat:'Arktik'},
+  {id:'polmedvjed',name:'Polarni medvjed',price:25,cat:'Arktik'},
+  {id:'lama',name:'Lama',price:20,cat:'Australija'},
+  {id:'emu',name:'Emu',price:20,cat:'Australija'},
+  {id:'dingo',name:'Dingo',price:20,cat:'Australija'},
+  {id:'wombat',name:'Vombat',price:20,cat:'Australija'},
+  {id:'vjeverica',name:'Vjeverica',price:15,cat:'Šuma'},
+  {id:'mis',name:'Miš',price:15,cat:'Priroda'},
+  {id:'jez',name:'Jež',price:15,cat:'Priroda'},
+  {id:'dabber',name:'Dabar',price:20,cat:'Šuma'},
+  {id:'vidra',name:'Vidra',price:20,cat:'Šuma'},
+  {id:'jazavac',name:'Jazavac',price:15,cat:'Šuma'},
+  {id:'ris',name:'Ris',price:20,cat:'Šuma'},
+  {id:'bison',name:'Bizon',price:20,cat:'Savana'},
+  {id:'gnu',name:'Gnu',price:20,cat:'Savana'},
+  {id:'impala',name:'Impala',price:20,cat:'Savana'},
+  {id:'hijena',name:'Hijena',price:20,cat:'Savana'},
+  {id:'gekon',name:'Gekon',price:15,cat:'Egzotika'},
+  {id:'iguana',name:'Iguana',price:20,cat:'Egzotika'},
+  {id:'mravojed',name:'Mravojed',price:20,cat:'Egzotika'},
+  {id:'armadilo',name:'Armadilo',price:20,cat:'Egzotika'},
+  {id:'jaguar',name:'Jaguar',price:25,cat:'Džungla'},
+  {id:'puma',name:'Puma',price:25,cat:'Džungla'},
+  {id:'anakonda',name:'Anakonda',price:25,cat:'Džungla'},
+  {id:'ara',name:'Ara papiga',price:20,cat:'Džungla'},
+  {id:'kentaur',name:'Kentaur',price:30,cat:'Bajka'},
+  {id:'morski_slon',name:'Morski slon',price:25,cat:'More'},
+  {id:'jastog',name:'Jastog',price:20,cat:'More'},
+  {id:'meduza',name:'Meduza',price:20,cat:'More'},
+  {id:'orka',name:'Orca',price:25,cat:'More'},
+  {id:'dupincic',name:'Mali dupin',price:20,cat:'More'},
+  {id:'bumbar',name:'Bumbar',price:15,cat:'Priroda'},
+  {id:'pcela',name:'Pčela',price:15,cat:'Priroda'},
+  {id:'pauk',name:'Pauk',price:15,cat:'Priroda'},
+  {id:'pijetao',name:'Pijetao',price:15,cat:'Priroda'},
+  {id:'kokonos',name:'Koko kokoš',price:15,cat:'Priroda'},
+  {id:'guska',name:'Guska',price:15,cat:'Priroda'},
+  {id:'konj',name:'Konj',price:20,cat:'Savana'},
+  {id:'krava',name:'Krava',price:15,cat:'Priroda'},
+  {id:'ovca',name:'Ovca',price:15,cat:'Priroda'},
+  {id:'svinja',name:'Svinja',price:15,cat:'Priroda'},
+  {id:'macka',name:'Mačka',price:15,cat:'Priroda'},
+  {id:'pas',name:'Pas',price:15,cat:'Priroda'},
+  {id:'hamster',name:'Hrčak',price:15,cat:'Priroda'},
+  {id:'paprat',name:'Papagaj šareni',price:20,cat:'Džungla'},
+  {id:'opica',name:'Čimpanza',price:20,cat:'Džungla'},
+  {id:'gorila',name:'Gorila',price:25,cat:'Džungla'},
+  {id:'okapi',name:'Okapi',price:25,cat:'Džungla'},
+  {id:'tapir',name:'Tapir',price:20,cat:'Džungla'},
+  {id:'piranha',name:'Piranha',price:20,cat:'Džungla'},
+  {id:'kivi',name:'Kivi ptica',price:20,cat:'Australija'},
+  {id:'platipus',name:'Kljunaš',price:25,cat:'Australija'},
+  {id:'echidna',name:'Ježonoša',price:25,cat:'Australija'},
+  {id:'mamut',name:'Mamut',price:30,cat:'Bajka'},
+];
+
+// ================================================
+//  SVG ANIMAL DRAWINGS
+// ================================================
+function getAnimalSVG(id){
+  const map={
+    lav:`<ellipse cx="250" cy="220" rx="128" ry="128" fill="white" stroke="black" stroke-width="6"/>
+<ellipse cx="250" cy="230" rx="88" ry="78" fill="white" stroke="black" stroke-width="5"/>
+<ellipse cx="218" cy="204" rx="16" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="282" cy="204" rx="16" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="220" cy="206" r="7" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="284" cy="206" r="7" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="250" cy="240" rx="24" ry="17" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="250" cy="241" rx="13" ry="9" fill="white" stroke="black" stroke-width="3"/>
+<path d="M250 249 Q235 262 224 259" fill="none" stroke="black" stroke-width="3.5"/>
+<path d="M250 249 Q265 262 276 259" fill="none" stroke="black" stroke-width="3.5"/>
+<ellipse cx="174" cy="150" rx="22" ry="18" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="326" cy="150" rx="22" ry="18" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="250" cy="375" rx="100" ry="74" fill="white" stroke="black" stroke-width="5"/>
+<rect x="163" y="428" width="36" height="55" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="208" y="432" width="36" height="55" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="256" y="432" width="36" height="55" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="300" y="428" width="36" height="55" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<path d="M348 358 Q392 338 405 308 Q414 278 394 270" fill="none" stroke="black" stroke-width="5"/>
+<ellipse cx="392" cy="265" rx="18" ry="22" fill="white" stroke="black" stroke-width="4"/>
+<path d="M193 292 Q187 328 182 352" stroke="black" stroke-width="5" fill="none"/>
+<path d="M307 292 Q313 328 318 352" stroke="black" stroke-width="5" fill="none"/>`,
+
+    slon:`<ellipse cx="255" cy="328" rx="148" ry="108" fill="white" stroke="black" stroke-width="6"/>
+<ellipse cx="160" cy="228" rx="90" ry="80" fill="white" stroke="black" stroke-width="5"/>
+<path d="M114 258 Q78 292 74 322 Q69 352 90 370 Q101 380 111 365 Q106 340 116 312 Q127 286 148 272" fill="white" stroke="black" stroke-width="5"/>
+<ellipse cx="91" cy="368" rx="20" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="192" cy="208" rx="14" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="194" cy="209" r="6" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="113" cy="212" rx="46" ry="56" fill="white" stroke="black" stroke-width="5"/>
+<ellipse cx="116" cy="215" rx="30" ry="37" fill="white" stroke="black" stroke-width="3"/>
+<path d="M124 262 Q99 278 84 298 Q77 313 88 316" fill="none" stroke="black" stroke-width="5"/>
+<rect x="142" y="418" width="42" height="62" rx="16" fill="white" stroke="black" stroke-width="5"/>
+<rect x="194" y="423" width="42" height="62" rx="16" fill="white" stroke="black" stroke-width="5"/>
+<rect x="264" y="423" width="42" height="62" rx="16" fill="white" stroke="black" stroke-width="5"/>
+<rect x="314" y="418" width="42" height="62" rx="16" fill="white" stroke="black" stroke-width="5"/>
+<path d="M390 328 Q420 318 425 338 Q430 360 414 365" fill="none" stroke="black" stroke-width="4"/>`,
+
+    dupin:`<ellipse cx="250" cy="268" rx="178" ry="78" fill="white" stroke="black" stroke-width="6" transform="rotate(-14 250 268)"/>
+<ellipse cx="113" cy="218" rx="54" ry="34" fill="white" stroke="black" stroke-width="5" transform="rotate(-20 113 218)"/>
+<ellipse cx="132" cy="204" rx="12" ry="10" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="134" cy="205" r="5" fill="white" stroke="black" stroke-width="3"/>
+<path d="M238 193 Q258 128 290 144 Q280 174 270 198" fill="white" stroke="black" stroke-width="5"/>
+<path d="M388 293 Q418 263 438 273 Q418 298 428 318 Q398 308 388 293" fill="white" stroke="black" stroke-width="5"/>
+<path d="M173 263 Q163 308 183 323 Q198 298 208 268" fill="white" stroke="black" stroke-width="5"/>
+<path d="M88 230 Q98 244 118 243 Q128 242 136 236" fill="none" stroke="black" stroke-width="3"/>
+<path d="M128 243 Q248 293 378 283" fill="none" stroke="black" stroke-width="3"/>`,
+
+    leptir:`<path d="M250 248 Q178 138 98 158 Q58 198 78 258 Q118 288 198 268 Z" fill="white" stroke="black" stroke-width="5"/>
+<path d="M250 248 Q322 138 402 158 Q442 198 422 258 Q382 288 302 268 Z" fill="white" stroke="black" stroke-width="5"/>
+<path d="M250 258 Q188 288 148 328 Q128 368 158 388 Q198 398 238 358 Q248 318 253 283 Z" fill="white" stroke="black" stroke-width="5"/>
+<path d="M250 258 Q312 288 352 328 Q372 368 342 388 Q302 398 262 358 Q252 318 247 283 Z" fill="white" stroke="black" stroke-width="5"/>
+<ellipse cx="250" cy="268" rx="12" ry="64" fill="white" stroke="black" stroke-width="5"/>
+<circle cx="250" cy="196" r="18" fill="white" stroke="black" stroke-width="4"/>
+<path d="M244 182 Q224 150 208 137" fill="none" stroke="black" stroke-width="3"/>
+<circle cx="207" cy="135" r="6" fill="white" stroke="black" stroke-width="3"/>
+<path d="M256 182 Q276 150 292 137" fill="none" stroke="black" stroke-width="3"/>
+<circle cx="293" cy="135" r="6" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="158" cy="208" rx="30" ry="25" fill="none" stroke="black" stroke-width="2.5"/>
+<ellipse cx="158" cy="208" rx="15" ry="12" fill="none" stroke="black" stroke-width="2.5"/>
+<ellipse cx="342" cy="208" rx="30" ry="25" fill="none" stroke="black" stroke-width="2.5"/>
+<ellipse cx="342" cy="208" rx="15" ry="12" fill="none" stroke="black" stroke-width="2.5"/>
+<ellipse cx="190" cy="344" rx="22" ry="18" fill="none" stroke="black" stroke-width="2.5"/>
+<ellipse cx="310" cy="344" rx="22" ry="18" fill="none" stroke="black" stroke-width="2.5"/>`,
+
+    tigar:`<ellipse cx="268" cy="338" rx="130" ry="90" fill="white" stroke="black" stroke-width="6"/>
+<ellipse cx="150" cy="218" rx="84" ry="74" fill="white" stroke="black" stroke-width="5"/>
+<path d="M200 278 L212 303 L242 293 L240 263" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="109,162 88,127 134,153" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="191,162 202,127 217,158" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="128" cy="208" rx="15" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="174" cy="208" rx="15" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="130" cy="210" r="6" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="176" cy="210" r="6" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="151" cy="238" rx="20" ry="14" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="151" cy="239" rx="11" ry="8" fill="white" stroke="black" stroke-width="3"/>
+<path d="M151 247 Q139 258 128 256" fill="none" stroke="black" stroke-width="3"/>
+<path d="M151 247 Q163 258 174 256" fill="none" stroke="black" stroke-width="3"/>
+<path d="M144 173 Q150 158 158 170" fill="none" stroke="black" stroke-width="4"/>
+<path d="M170 170 Q177 155 184 168" fill="none" stroke="black" stroke-width="4"/>
+<path d="M113 208 Q102 218 106 233" fill="none" stroke="black" stroke-width="4"/>
+<path d="M188 208 Q199 218 195 233" fill="none" stroke="black" stroke-width="4"/>
+<path d="M226 308 Q232 293 242 308" fill="none" stroke="black" stroke-width="4"/>
+<path d="M258 298 Q265 283 275 298" fill="none" stroke="black" stroke-width="4"/>
+<path d="M288 300 Q297 285 306 300" fill="none" stroke="black" stroke-width="4"/>
+<path d="M318 306 Q326 290 336 306" fill="none" stroke="black" stroke-width="4"/>
+<rect x="162" y="404" width="38" height="60" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="212" y="408" width="38" height="60" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="282" y="408" width="38" height="60" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="322" y="404" width="38" height="60" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<path d="M390 323 Q428 303 438 278 Q443 252 428 245" fill="none" stroke="black" stroke-width="5"/>
+<path d="M418 240 Q433 239 443 249 Q438 267 428 267" fill="white" stroke="black" stroke-width="4"/>`,
+
+    sova:`<ellipse cx="250" cy="318" rx="102" ry="132" fill="white" stroke="black" stroke-width="6"/>
+<circle cx="250" cy="183" r="90" fill="white" stroke="black" stroke-width="5"/>
+<polygon points="198,112 183,76 215,103" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="302,112 317,76 285,103" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="213" cy="183" r="32" fill="white" stroke="black" stroke-width="5"/>
+<circle cx="287" cy="183" r="32" fill="white" stroke="black" stroke-width="5"/>
+<circle cx="213" cy="183" r="20" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="287" cy="183" r="20" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="213" cy="183" r="10" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="287" cy="183" r="10" fill="white" stroke="black" stroke-width="3"/>
+<polygon points="250,213 234,239 266,239" fill="white" stroke="black" stroke-width="4"/>
+<path d="M153 297 Q118 318 108 368 Q128 398 163 388 Q178 358 193 328" fill="white" stroke="black" stroke-width="5"/>
+<path d="M347 297 Q382 318 392 368 Q372 398 337 388 Q322 358 307 328" fill="white" stroke="black" stroke-width="5"/>
+<path d="M218 282 Q250 272 282 282" fill="none" stroke="black" stroke-width="3"/>
+<path d="M208 302 Q250 290 292 302" fill="none" stroke="black" stroke-width="3"/>
+<path d="M205 322 Q250 309 295 322" fill="none" stroke="black" stroke-width="3"/>
+<path d="M205 342 Q250 330 295 342" fill="none" stroke="black" stroke-width="3"/>`,
+
+    lisica:`<ellipse cx="270" cy="338" rx="122" ry="86" fill="white" stroke="black" stroke-width="6"/>
+<ellipse cx="148" cy="218" rx="80" ry="70" fill="white" stroke="black" stroke-width="5"/>
+<polygon points="112,166 92,112 148,160" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="186,165 197,112 213,162" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="114,161 102,126 146,156" fill="white" stroke="black" stroke-width="2"/>
+<polygon points="187,161 196,126 209,158" fill="white" stroke="black" stroke-width="2"/>
+<path d="M83 238 Q103 268 134 274 Q149 263 149 248 L149 238 Q118 238 83 238 Z" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="133" cy="208" rx="14" ry="11" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="174" cy="208" rx="14" ry="11" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="135" cy="209" r="6" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="176" cy="209" r="6" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="105" cy="251" rx="10" ry="8" fill="white" stroke="black" stroke-width="3"/>
+<path d="M105 259 Q98 270 90 268" fill="none" stroke="black" stroke-width="3"/>
+<path d="M105 259 Q112 270 120 268" fill="none" stroke="black" stroke-width="3"/>
+<line x1="94" y1="253" x2="58" y2="248" stroke="black" stroke-width="2"/>
+<line x1="94" y1="259" x2="58" y2="262" stroke="black" stroke-width="2"/>
+<rect x="173" y="393" width="33" height="60" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="216" y="398" width="33" height="60" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="276" y="398" width="33" height="60" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="322" y="393" width="33" height="60" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<path d="M387 303 Q433 278 452 298 Q458 328 442 343 Q416 358 392 338 Q386 323 387 303 Z" fill="white" stroke="black" stroke-width="5"/>`,
+
+    pingvin:`<ellipse cx="250" cy="318" rx="96" ry="132" fill="white" stroke="black" stroke-width="6"/>
+<ellipse cx="250" cy="332" rx="60" ry="96" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="250" cy="187" rx="66" ry="65" fill="white" stroke="black" stroke-width="5"/>
+<ellipse cx="222" cy="177" rx="14" ry="13" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="278" cy="177" rx="14" ry="13" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="224" cy="178" r="6" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="280" cy="178" r="6" fill="white" stroke="black" stroke-width="3"/>
+<path d="M238 207 L250 227 L262 207 Z" fill="white" stroke="black" stroke-width="4"/>
+<path d="M158 283 Q125 312 122 356 Q138 381 162 370 Q178 340 188 310" fill="white" stroke="black" stroke-width="5"/>
+<path d="M342 283 Q375 312 378 356 Q362 381 338 370 Q322 340 312 310" fill="white" stroke="black" stroke-width="5"/>
+<path d="M213 434 Q198 452 184 454 Q194 469 204 466 Q215 457 220 447" fill="white" stroke="black" stroke-width="4"/>
+<path d="M213 434 Q208 454 213 468 Q223 471 228 461 Q226 448 222 434" fill="white" stroke="black" stroke-width="4"/>
+<path d="M287 434 Q302 452 316 454 Q306 469 296 466 Q285 457 280 447" fill="white" stroke="black" stroke-width="4"/>
+<path d="M287 434 Q292 454 287 468 Q277 471 272 461 Q274 448 278 434" fill="white" stroke="black" stroke-width="4"/>`,
+
+    jednorog:`<ellipse cx="282" cy="328" rx="146" ry="90" fill="white" stroke="black" stroke-width="6"/>
+<ellipse cx="130" cy="213" rx="80" ry="70" fill="white" stroke="black" stroke-width="5"/>
+<path d="M176 258 Q187 288 202 308 Q232 303 246 283 Q241 263 216 253 Z" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="104,166 115,97 131,166" fill="white" stroke="black" stroke-width="4"/>
+<path d="M107 159 Q114 137 129 159" fill="none" stroke="black" stroke-width="2"/>
+<path d="M109 147 Q115 125 128 146" fill="none" stroke="black" stroke-width="2"/>
+<polygon points="154,160 165,122 181,158" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="196,159 199,126 209,157" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="140" cy="206" rx="16" ry="13" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="142" cy="207" r="7" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="69" cy="233" rx="9" ry="6" fill="white" stroke="black" stroke-width="3"/>
+<path d="M119 153 Q99 138 94 162 Q92 183 104 193" fill="none" stroke="black" stroke-width="4"/>
+<path d="M140 148 Q121 130 115 153 Q111 173 121 183" fill="none" stroke="black" stroke-width="3"/>
+<path d="M161 150 Q145 133 138 156 Q134 176 144 186" fill="none" stroke="black" stroke-width="3"/>
+<path d="M188 258 Q185 288 182 313" fill="none" stroke="black" stroke-width="4"/>
+<path d="M201 256 Q199 286 197 311" fill="none" stroke="black" stroke-width="3"/>
+<rect x="176" y="388" width="36" height="70" rx="13" fill="white" stroke="black" stroke-width="5"/>
+<rect x="226" y="393" width="36" height="70" rx="13" fill="white" stroke="black" stroke-width="5"/>
+<rect x="291" y="393" width="36" height="70" rx="13" fill="white" stroke="black" stroke-width="5"/>
+<rect x="342" y="388" width="36" height="70" rx="13" fill="white" stroke="black" stroke-width="5"/>
+<rect x="176" y="453" width="36" height="12" rx="4" fill="white" stroke="black" stroke-width="3"/>
+<rect x="342" y="453" width="36" height="12" rx="4" fill="white" stroke="black" stroke-width="3"/>
+<path d="M426 318 Q458 293 463 263 Q461 238 442 233 Q432 233 430 246 Q437 250 439 263 Q437 283 422 300 Q413 313 417 323" fill="white" stroke="black" stroke-width="4"/>`,
+
+    zmaj:`<ellipse cx="258" cy="298" rx="132" ry="90" fill="white" stroke="black" stroke-width="6"/>
+<path d="M162 248 Q142 228 122 218 Q102 213 92 228 L97 278 Q122 273 152 268 Z" fill="white" stroke="black" stroke-width="5"/>
+<path d="M55 208 Q60 168 100 163 Q130 160 145 193 Q155 218 140 243 Q120 263 90 258 Q60 250 55 208 Z" fill="white" stroke="black" stroke-width="5"/>
+<path d="M55 208 Q35 203 25 216 Q28 233 45 236 Q60 236 70 228" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="35" cy="220" rx="5" ry="4" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="110" cy="193" rx="14" ry="11" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="112" cy="194" r="6" fill="white" stroke="black" stroke-width="3"/>
+<polygon points="104,166 99,128 120,160" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="125,160 125,123 141,158" fill="white" stroke="black" stroke-width="4"/>
+<path d="M49 228 L55 243 L61 228" fill="white" stroke="black" stroke-width="3"/>
+<path d="M61 226 L67 242 L73 226" fill="white" stroke="black" stroke-width="3"/>
+<path d="M200 233 Q220 158 280 128 Q320 108 350 138 Q360 178 330 213 Q295 238 250 243 Z" fill="white" stroke="black" stroke-width="5"/>
+<path d="M312 213 Q302 173 312 153 Q327 138 347 148 Q362 163 350 193" fill="none" stroke="black" stroke-width="3"/>
+<path d="M280 233 Q302 193 347 173 Q362 178 362 203 Q350 223 322 233" fill="white" stroke="black" stroke-width="4"/>
+<rect x="162" y="364" width="38" height="70" rx="12" fill="white" stroke="black" stroke-width="5"/>
+<rect x="212" y="368" width="38" height="70" rx="12" fill="white" stroke="black" stroke-width="5"/>
+<rect x="281" y="368" width="38" height="70" rx="12" fill="white" stroke="black" stroke-width="5"/>
+<rect x="330" y="364" width="38" height="70" rx="12" fill="white" stroke="black" stroke-width="5"/>
+<path d="M388 288 Q423 268 448 253 Q463 243 458 263 Q448 278 428 278 Q418 288 423 303 Q412 298 402 308" fill="white" stroke="black" stroke-width="5"/>
+<polygon points="406,276 422,258 424,280" fill="white" stroke="black" stroke-width="3"/>
+<polygon points="430,270 448,254 448,276" fill="white" stroke="black" stroke-width="3"/>
+<polygon points="219,238 214,203 235,236" fill="white" stroke="black" stroke-width="3"/>
+<polygon points="245,230 245,194 263,228" fill="white" stroke="black" stroke-width="3"/>`,
+
+    kornjaca:`<ellipse cx="250" cy="283" rx="152" ry="126" fill="white" stroke="black" stroke-width="6"/>
+<path d="M250 193 L281 209 L281 241 L250 257 L219 241 L219 209 Z" fill="none" stroke="black" stroke-width="3"/>
+<path d="M214 203 L198 217 L198 241 L214 253 L231 241 L231 217 Z" fill="none" stroke="black" stroke-width="3"/>
+<path d="M286 203 L302 217 L302 241 L286 253 L269 241 L269 217 Z" fill="none" stroke="black" stroke-width="3"/>
+<path d="M250 257 L281 271 L281 298 L250 310 L219 298 L219 271 Z" fill="none" stroke="black" stroke-width="3"/>
+<path d="M214 254 L198 267 L198 292 L214 304 L231 292 L231 267 Z" fill="none" stroke="black" stroke-width="3"/>
+<path d="M286 254 L302 267 L302 292 L286 304 L269 292 L269 267 Z" fill="none" stroke="black" stroke-width="3"/>
+<path d="M173 248 L159 262 L159 282 L173 292 L187 282 L187 262 Z" fill="none" stroke="black" stroke-width="3"/>
+<path d="M327 248 L341 262 L341 282 L327 292 L313 282 L313 262 Z" fill="none" stroke="black" stroke-width="3"/>
+<ellipse cx="138" cy="248" rx="50" ry="40" fill="white" stroke="black" stroke-width="5"/>
+<ellipse cx="113" cy="238" rx="10" ry="9" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="114" cy="239" r="4" fill="white" stroke="black" stroke-width="2"/>
+<path d="M106 256 Q120 266 135 260" fill="none" stroke="black" stroke-width="3"/>
+<ellipse cx="152" cy="363" rx="36" ry="23" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="348" cy="363" rx="36" ry="23" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="188" cy="388" rx="29" ry="21" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="312" cy="388" rx="29" ry="21" fill="white" stroke="black" stroke-width="4"/>
+<path d="M398 283 Q423 288 428 273 Q418 263 402 266" fill="white" stroke="black" stroke-width="4"/>`,
+
+    papiga:`<ellipse cx="250" cy="308" rx="82" ry="102" fill="white" stroke="black" stroke-width="6"/>
+<circle cx="250" cy="183" r="70" fill="white" stroke="black" stroke-width="5"/>
+<circle cx="222" cy="175" r="20" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="222" cy="175" r="12" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="278" cy="175" r="20" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="278" cy="175" r="12" fill="white" stroke="black" stroke-width="3"/>
+<path d="M228 208 Q248 228 264 218 Q259 198 248 196 Q236 196 228 208 Z" fill="white" stroke="black" stroke-width="4"/>
+<path d="M238 213 Q248 226 257 218" fill="none" stroke="black" stroke-width="3"/>
+<path d="M173 278 Q138 308 136 368 Q150 398 174 393 Q189 358 199 323" fill="white" stroke="black" stroke-width="5"/>
+<path d="M327 278 Q362 308 364 368 Q350 398 326 393 Q311 358 301 323" fill="white" stroke="black" stroke-width="5"/>
+<path d="M228 403 Q218 443 213 473" fill="none" stroke="black" stroke-width="5"/>
+<path d="M250 406 Q250 448 250 478" fill="none" stroke="black" stroke-width="5"/>
+<path d="M272 403 Q282 443 287 473" fill="none" stroke="black" stroke-width="5"/>
+<path d="M218 413 Q208 428 196 430" fill="none" stroke="black" stroke-width="4"/>
+<path d="M220 413 Q214 430 213 440" fill="none" stroke="black" stroke-width="4"/>
+<path d="M226 413 Q224 430 226 440" fill="none" stroke="black" stroke-width="4"/>
+<path d="M282 413 Q292 428 304 430" fill="none" stroke="black" stroke-width="4"/>
+<path d="M238 123 Q233 93 226 78 Q233 83 243 98 Q250 86 258 76 Q263 90 254 106" fill="white" stroke="black" stroke-width="3"/>`,
+  };
+
+  const inner = map[id] || getGenericAnimalSVG(id);
+  return `<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" style="background:#fff">${inner}</svg>`;
+}
+
+function getGenericAnimalSVG(id){
+  // Create varied generic animals based on id hash
+  const hash=id.split('').reduce((a,c)=>((a<<5)-a)+c.charCodeAt(0),0);
+  const t=Math.abs(hash)%8;
+  const generics=[
+    // 0: cat/dog-like
+    `<ellipse cx="250" cy="330" rx="120" ry="92" fill="white" stroke="black" stroke-width="6"/>
+<ellipse cx="250" cy="215" rx="82" ry="77" fill="white" stroke="black" stroke-width="5"/>
+<polygon points="196,142 178,102 218,140" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="304,142 322,102 282,140" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="222" cy="207" rx="14" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="278" cy="207" rx="14" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="224" cy="208" r="6" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="280" cy="208" r="6" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="250" cy="236" rx="20" ry="14" fill="white" stroke="black" stroke-width="4"/>
+<path d="M240 244 Q250 254 260 244" fill="none" stroke="black" stroke-width="3"/>
+<rect x="172" y="398" width="36" height="58" rx="13" fill="white" stroke="black" stroke-width="4"/>
+<rect x="218" y="402" width="36" height="58" rx="13" fill="white" stroke="black" stroke-width="4"/>
+<rect x="264" y="402" width="36" height="58" rx="13" fill="white" stroke="black" stroke-width="4"/>
+<rect x="312" y="398" width="36" height="58" rx="13" fill="white" stroke="black" stroke-width="4"/>
+<path d="M368 318 Q398 306 402 288 Q392 278 382 286 Q380 300 370 310" fill="white" stroke="black" stroke-width="4"/>`,
+    // 1: round bird
+    `<ellipse cx="250" cy="298" rx="88" ry="102" fill="white" stroke="black" stroke-width="6"/>
+<circle cx="250" cy="188" r="72" fill="white" stroke="black" stroke-width="5"/>
+<ellipse cx="222" cy="180" rx="14" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="278" cy="180" rx="14" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="224" cy="181" r="6" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="280" cy="181" r="6" fill="white" stroke="black" stroke-width="3"/>
+<path d="M236 212 Q250 226 264 212 Q258 198 250 196 Q242 196 236 212 Z" fill="white" stroke="black" stroke-width="4"/>
+<path d="M162 278 Q128 308 124 358 Q140 382 164 372 Q180 342 190 312" fill="white" stroke="black" stroke-width="5"/>
+<path d="M338 278 Q372 308 376 358 Q360 382 336 372 Q320 342 310 312" fill="white" stroke="black" stroke-width="5"/>
+<path d="M222 396 Q208 416 194 418" fill="none" stroke="black" stroke-width="4"/>
+<path d="M228 396 Q222 416 220 428" fill="none" stroke="black" stroke-width="4"/>
+<path d="M278 396 Q292 416 306 418" fill="none" stroke="black" stroke-width="4"/>
+<path d="M272 396 Q278 416 280 428" fill="none" stroke="black" stroke-width="4"/>`,
+    // 2: small mammal
+    `<ellipse cx="250" cy="322" rx="118" ry="88" fill="white" stroke="black" stroke-width="6"/>
+<ellipse cx="250" cy="212" rx="80" ry="76" fill="white" stroke="black" stroke-width="5"/>
+<ellipse cx="200" cy="155" rx="32" ry="30" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="300" cy="155" rx="32" ry="30" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="224" cy="205" rx="14" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="276" cy="205" rx="14" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="226" cy="206" r="6" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="278" cy="206" r="6" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="250" cy="232" rx="18" ry="14" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="250" cy="232" rx="9" ry="7" fill="white" stroke="black" stroke-width="2"/>
+<path d="M240 240 Q250 250 260 240" fill="none" stroke="black" stroke-width="3"/>
+<rect x="172" y="392" width="34" height="56" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="216" y="396" width="34" height="56" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="262" y="396" width="34" height="56" rx="12" fill="white" stroke="black" stroke-width="4"/>
+<rect x="308" y="392" width="34" height="56" rx="12" fill="white" stroke="black" stroke-width="4"/>`,
+    // 3: reptile/lizard
+    `<ellipse cx="250" cy="300" rx="170" ry="72" fill="white" stroke="black" stroke-width="6"/>
+<ellipse cx="92" cy="278" rx="58" ry="40" fill="white" stroke="black" stroke-width="5"/>
+<ellipse cx="58" cy="268" rx="38" ry="24" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="38" cy="262" rx="20" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="68" cy="255" rx="12" ry="10" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="70" cy="256" r="5" fill="white" stroke="black" stroke-width="3"/>
+<path d="M26 268 L22 278 L30 278 Z" fill="white" stroke="black" stroke-width="3"/>
+<path d="M26 268 L18 272 L20 282 Z" fill="white" stroke="black" stroke-width="3"/>
+<path d="M200 242 Q210 222 218 242" fill="none" stroke="black" stroke-width="4"/>
+<path d="M242 240 Q254 220 262 240" fill="none" stroke="black" stroke-width="4"/>
+<path d="M284 242 Q298 222 306 242" fill="none" stroke="black" stroke-width="4"/>
+<path d="M168 328 Q162 360 158 386" fill="none" stroke="black" stroke-width="5"/>
+<path d="M190 334 Q186 366 184 392" fill="none" stroke="black" stroke-width="4"/>
+<path d="M310 334 Q314 366 316 392" fill="none" stroke="black" stroke-width="4"/>
+<path d="M332 328 Q338 360 342 386" fill="none" stroke="black" stroke-width="5"/>
+<path d="M418 282 Q448 270 458 288 Q448 306 428 302 Q414 296 418 282" fill="white" stroke="black" stroke-width="4"/>`,
+    // 4: sea creature
+    `<ellipse cx="250" cy="268" rx="148" ry="88" fill="white" stroke="black" stroke-width="6"/>
+<ellipse cx="118" cy="248" rx="22" ry="18" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="120" cy="249" r="9" fill="white" stroke="black" stroke-width="3"/>
+<path d="M236 188 Q252 158 272 170 Q268 196 244 200" fill="white" stroke="black" stroke-width="4"/>
+<path d="M380 226 Q416 198 440 212 Q436 242 408 248" fill="white" stroke="black" stroke-width="5"/>
+<path d="M318 248 Q338 263 318 278 Q308 268 308 258 Z" fill="white" stroke="black" stroke-width="4"/>
+<path d="M236 346 Q252 374 272 364 Q268 340 244 336" fill="white" stroke="black" stroke-width="4"/>
+<path d="M120 259 Q104 267 86 262" fill="none" stroke="black" stroke-width="3"/>
+<path d="M118 265 Q106 276 92 274" fill="none" stroke="black" stroke-width="3"/>
+<ellipse cx="214" cy="238" rx="12" ry="10" fill="none" stroke="black" stroke-width="2.5"/>
+<ellipse cx="248" cy="232" rx="12" ry="10" fill="none" stroke="black" stroke-width="2.5"/>
+<ellipse cx="284" cy="238" rx="12" ry="10" fill="none" stroke="black" stroke-width="2.5"/>`,
+    // 5: insect/bug
+    `<ellipse cx="250" cy="268" rx="68" ry="88" fill="white" stroke="black" stroke-width="5"/>
+<ellipse cx="250" cy="192" rx="54" ry="50" fill="white" stroke="black" stroke-width="5"/>
+<ellipse cx="222" cy="184" rx="13" ry="11" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="278" cy="184" rx="13" ry="11" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="224" cy="185" r="5" fill="white" stroke="black" stroke-width="2"/>
+<circle cx="280" cy="185" r="5" fill="white" stroke="black" stroke-width="2"/>
+<path d="M236 208 Q250 218 264 208" fill="none" stroke="black" stroke-width="3"/>
+<path d="M240 142 Q232 118 218 108 Q228 114 236 130" fill="none" stroke="black" stroke-width="3"/>
+<path d="M260 142 Q268 118 282 108 Q272 114 264 130" fill="none" stroke="black" stroke-width="3"/>
+<path d="M186 228 Q148 208 128 222 Q122 240 138 248 Q158 244 182 238" fill="white" stroke="black" stroke-width="4"/>
+<path d="M314 228 Q352 208 372 222 Q378 240 362 248 Q342 244 318 238" fill="white" stroke="black" stroke-width="4"/>
+<path d="M182 268 Q144 258 124 272 Q120 290 136 294 Q158 290 184 282" fill="white" stroke="black" stroke-width="4"/>
+<path d="M318 268 Q356 258 376 272 Q380 290 364 294 Q342 290 316 282" fill="white" stroke="black" stroke-width="4"/>
+<path d="M202 312 Q174 326 168 346 Q182 358 196 348 Q208 332 212 318" fill="white" stroke="black" stroke-width="4"/>
+<path d="M298 312 Q326 326 332 346 Q318 358 304 348 Q292 332 288 318" fill="white" stroke="black" stroke-width="4"/>`,
+    // 6: fantasy creature
+    `<ellipse cx="250" cy="318" rx="132" ry="88" fill="white" stroke="black" stroke-width="6"/>
+<ellipse cx="250" cy="208" rx="86" ry="78" fill="white" stroke="black" stroke-width="5"/>
+<polygon points="196,148 178,106 218,146" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="304,148 322,106 282,146" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="222" cy="200" rx="16" ry="14" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="278" cy="200" rx="16" ry="14" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="224" cy="201" r="7" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="280" cy="201" r="7" fill="white" stroke="black" stroke-width="3"/>
+<path d="M228 228 L250 245 L272 228 Q264 212 250 210 Q236 212 228 228 Z" fill="white" stroke="black" stroke-width="4"/>
+<path d="M164 268 Q130 248 112 262 Q108 282 124 288 Q148 286 166 278" fill="white" stroke="black" stroke-width="5"/>
+<path d="M336 268 Q370 248 388 262 Q392 282 376 288 Q352 286 334 278" fill="white" stroke="black" stroke-width="5"/>
+<rect x="174" y="388" width="38" height="64" rx="14" fill="white" stroke="black" stroke-width="4"/>
+<rect x="224" y="392" width="38" height="64" rx="14" fill="white" stroke="black" stroke-width="4"/>
+<rect x="272" y="392" width="38" height="64" rx="14" fill="white" stroke="black" stroke-width="4"/>
+<rect x="320" y="388" width="38" height="64" rx="14" fill="white" stroke="black" stroke-width="4"/>
+<path d="M388 298 Q418 282 428 262 Q423 248 410 253 Q407 268 398 278 Q393 292 396 302" fill="white" stroke="black" stroke-width="4"/>`,
+    // 7: horse-like
+    `<ellipse cx="268" cy="322" rx="132" ry="80" fill="white" stroke="black" stroke-width="6"/>
+<ellipse cx="145" cy="208" rx="72" ry="62" fill="white" stroke="black" stroke-width="5"/>
+<path d="M192 257 Q198 282 204 302 Q228 300 242 280 L233 257 Z" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="114,165 99,118 133,160" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="178,163 183,116 200,160" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="130" cy="203" rx="14" ry="12" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="132" cy="204" r="6" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="100" cy="226" rx="18" ry="13" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="100" cy="226" rx="10" ry="7" fill="white" stroke="black" stroke-width="3"/>
+<path d="M89 238 Q81 250 75 248" fill="none" stroke="black" stroke-width="3"/>
+<path d="M180 258 Q175 288 172 312" fill="none" stroke="black" stroke-width="4"/>
+<path d="M192 256 Q189 285 188 310" fill="none" stroke="black" stroke-width="3"/>
+<rect x="176" y="378" width="32" height="74" rx="11" fill="white" stroke="black" stroke-width="4"/>
+<rect x="220" y="382" width="32" height="74" rx="11" fill="white" stroke="black" stroke-width="4"/>
+<rect x="288" y="382" width="32" height="74" rx="11" fill="white" stroke="black" stroke-width="4"/>
+<rect x="338" y="378" width="32" height="74" rx="11" fill="white" stroke="black" stroke-width="4"/>
+<path d="M393 294 Q424 278 432 262 Q428 248 413 253 Q411 268 400 278" fill="white" stroke="black" stroke-width="4"/>`,
+  ];
+  return generics[t];
+}
+
+// ================================================
+//  PALETTES
+// ================================================
+const PALETTES=[
+  {id:0,name:'Drvena paleta',icon:'🪵',req:0,sub:'8 osnovnih boja',
+   style:'background:linear-gradient(135deg,#8B6914,#6b4f10)',
+   colors:['#e74c3c','#e67e22','#f1c40f','#2ecc71','#3498db','#9b59b6','#1a1a1a','#ffffff'],
+   hasOpacity:false,hasBrush:false},
+  {id:1,name:'Limena paleta',icon:'⚙️',req:20,sub:'16 boja',
+   style:'background:linear-gradient(135deg,#888,#444)',
+   colors:['#e74c3c','#c0392b','#e67e22','#d35400','#f1c40f','#f39c12','#2ecc71','#27ae60',
+           '#3498db','#2980b9','#9b59b6','#8e44ad','#1abc9c','#16a085','#1a1a1a','#ffffff'],
+   hasOpacity:false,hasBrush:false},
+  {id:2,name:'Akvarel paleta',icon:'💧',req:40,sub:'24 boje + prozirnost',
+   style:'background:linear-gradient(135deg,#aee4ff,#78c8ff)',
+   colors:['#e74c3c','#c0392b','#e67e22','#d35400','#f1c40f','#f39c12',
+           '#2ecc71','#27ae60','#3498db','#2980b9','#9b59b6','#8e44ad',
+           '#1abc9c','#16a085','#e8daef','#d6eaf8','#fdebd0','#fef9e7',
+           '#ecf0f1','#95a5a6','#1a1a1a','#555','#888','#ffffff'],
+   hasOpacity:true,hasBrush:false},
+  {id:3,name:'Uljana paleta',icon:'🫙',req:60,sub:'32 boje + veličina kista',
+   style:'background:linear-gradient(135deg,#ff9966,#ff5e62)',
+   colors:['#e74c3c','#c0392b','#a93226','#e67e22','#d35400','#a04000',
+           '#f1c40f','#f39c12','#d4ac0d','#2ecc71','#27ae60','#1e8449',
+           '#3498db','#2980b9','#1a5276','#9b59b6','#8e44ad','#6c3483',
+           '#1abc9c','#16a085','#0e6655','#ffd7be','#ffb3ba','#ffdfba',
+           '#ffffba','#baffc9','#bae1ff','#1a1a1a','#333','#555','#888','#ffffff'],
+   hasOpacity:false,hasBrush:true},
+  {id:4,name:'Zlatna paleta',icon:'✨',req:80,sub:'48 boja + efekt sjaja',
+   style:'background:linear-gradient(135deg,#ffd700,#ff8c00)',
+   colors:['#ffd700','#ffaa00','#ff8800','#e74c3c','#c0392b','#a93226',
+           '#e67e22','#d35400','#a04000','#f1c40f','#f39c12','#d4ac0d',
+           '#2ecc71','#27ae60','#1e8449','#0b5345','#3498db','#2980b9',
+           '#1a5276','#0d3349','#9b59b6','#8e44ad','#6c3483','#4a235a',
+           '#1abc9c','#16a085','#0e6655','#ffd7be','#ffb3ba','#ffdfba',
+           '#ffffba','#baffc9','#bae1ff','#c8a2c8','#dda0dd','#ffc0cb',
+           '#98fb98','#87ceeb','#deb887','#f5deb3','#1a1a1a','#2c2c2c',
+           '#444','#666','#888','#aaa','#ccc','#ffffff'],
+   hasOpacity:false,hasBrush:false,glowEffect:true},
+  {id:5,name:'Kristalna paleta',icon:'💎',req:100,sub:'64 boje + iskrice',
+   style:'background:linear-gradient(135deg,#a8edea,#fed6e3)',
+   colors:['#ff0000','#ff3300','#ff6600','#ff9900','#ffcc00','#ffff00',
+           '#ccff00','#99ff00','#66ff00','#33ff00','#00ff00','#00ff33',
+           '#00ff66','#00ff99','#00ffcc','#00ffff','#00ccff','#0099ff',
+           '#0066ff','#0033ff','#0000ff','#3300ff','#6600ff','#9900ff',
+           '#cc00ff','#ff00ff','#ff00cc','#ff0099','#ff0066','#ff0033',
+           '#ff6688','#ff9966','#ffcc88','#ffff88','#ccff88','#88ff88',
+           '#88ffcc','#88ffff','#88ccff','#8899ff','#aa88ff','#ff88ff',
+           '#ffd7be','#ffb3ba','#ffdfba','#ffffba','#baffc9','#bae1ff',
+           '#e8daef','#d6eaf8','#fdebd0','#fef9e7','#c8a2c8','#dda0dd',
+           '#deb887','#f5deb3','#d2b48c','#c4a882','#1a1a1a','#444',
+           '#888','#ccc','#eee','#ffffff'],
+   hasOpacity:false,hasBrush:false,sparkleEffect:true},
+];
+
+// ================================================
+//  AUDIO
+// ================================================
+let audioCtx=null;
+function getACtx(){
+  if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  return audioCtx;
+}
+function playTone(freq,dur=0.15,type='sine',vol=0.3){
+  if(!STATE.soundOn) return;
+  try{
+    const ctx=getACtx();
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);
+    o.type=type;o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);
+    o.start();o.stop(ctx.currentTime+dur);
+  }catch(e){}
+}
+function playCoin(){[880,1100,1320].forEach((f,i)=>setTimeout(()=>playTone(f,.1,'sine',.2),i*100));}
+function playPaint(){playTone(440,.06,'sawtooth',.08);}
+function playUnlock(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>playTone(f,.2,'sine',.3),i*100));}
+
+// ================================================
+//  UI HELPERS
+// ================================================
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById('screen-'+name);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active-nav'));
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    if(b.getAttribute('onclick')===`showScreen('${name}')`) b.classList.add('active-nav');
+  });
+  if(name==='museum') renderMuseum();
+  if(name==='shop') renderShop();
+  if(name==='palettes') renderPalettes();
+  if(name==='coloring'&&!STATE.currentAnimalId&&STATE.unlockedAnimals.length>0)
+    loadAnimal(STATE.unlockedAnimals[0]);
+}
+
+function showToast(msg,type=''){
+  const wrap=document.getElementById('toast-wrap');
+  const t=document.createElement('div');
+  t.className='toast '+(type||'');
+  t.textContent=msg;
+  wrap.appendChild(t);
+  setTimeout(()=>t.remove(),3100);
+}
+
+function showCoinAnim(x,y,amt){
+  const el=document.createElement('div');
+  el.className='coin-popup';
+  el.textContent='+'+amt+' 🪙';
+  el.style.cssText=`left:${x}px;top:${y}px`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1700);
+}
+
+function showModal(title,body,btn1,btn2,cb1,cb2){
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-body').textContent=body;
+  const b1=document.getElementById('modal-btn1');
+  const b2=document.getElementById('modal-btn2');
+  b1.textContent=btn1||'OK';
+  b2.style.display=btn2?'block':'none';
+  if(btn2) b2.textContent=btn2;
+  b1.onclick=()=>{closeModal();if(cb1)cb1();};
+  b2.onclick=()=>{closeModal();if(cb2)cb2();};
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');}
+function updateCoinsUI(){document.getElementById('nav-coins').textContent=STATE.coins;}
+
+// ================================================
+//  LANDING
+// ================================================
+function enterGame(){
+  document.getElementById('nav').classList.remove('hidden');
+  showScreen('coloring');
+  playTone(523,.3,'sine',.2);
+  setTimeout(()=>playTone(659,.3,'sine',.2),200);
+}
+function toggleSound(){
+  STATE.soundOn=!STATE.soundOn;
+  document.getElementById('sound-toggle-btn').textContent=
+    STATE.soundOn?'🔊 Zvukovi: uključeni':'🔇 Zvukovi: isključeni';
+  if(STATE.soundOn) playTone(440,.2);
+  saveState();
+}
+
+// ================================================
+//  CANVAS
+// ================================================
+let canvas,ctx2d;
+let canvasHistory=[];
+let isDrawing=false;
+
+function initCanvas(){
+  canvas=document.getElementById('drawing-canvas');
+  ctx2d=canvas.getContext('2d',{willReadFrequently:true});
+  canvas.addEventListener('click',onCanvasClick);
+  canvas.addEventListener('mousedown',()=>{if(STATE.currentTool==='brush')isDrawing=true;});
+  canvas.addEventListener('mousemove',onMouseMove);
+  canvas.addEventListener('mouseup',()=>{isDrawing=false;});
+  canvas.addEventListener('mouseleave',()=>{isDrawing=false;});
+  canvas.addEventListener('touchstart',onTouchStart,{passive:false});
+  canvas.addEventListener('touchmove',onTouchMove,{passive:false});
+  canvas.addEventListener('touchend',()=>{isDrawing=false;});
+  resizeCanvas();
+}
+
+function getPos(e){
+  const r=canvas.getBoundingClientRect();
+  const sx=CW/r.width, sy=CH/r.height;
+  return{x:Math.round((e.clientX-r.left)*sx),y:Math.round((e.clientY-r.top)*sy)};
+}
+function onCanvasClick(e){
+  if(STATE.currentTool!=='fill') return;
+  const p=getPos(e);
+  saveHistory();
+  floodFill(p.x,p.y,STATE.currentColor);
+  playPaint();
+  if(PALETTES[STATE.currentPalette]?.sparkleEffect) addSparkle(e.clientX,e.clientY);
+  updateProgress();
+}
+function onMouseMove(e){
+  if(!isDrawing||STATE.currentTool!=='brush') return;
+  const p=getPos(e);
+  doBrush(p.x,p.y);
+  updateProgress();
+}
+function onTouchStart(e){
+  e.preventDefault();
+  if(STATE.currentTool==='brush') isDrawing=true;
+  const p=getPos(e.touches[0]);
+  if(STATE.currentTool==='fill'){saveHistory();floodFill(p.x,p.y,STATE.currentColor);playPaint();}
+  else doBrush(p.x,p.y);
+  updateProgress();
+}
+function onTouchMove(e){
+  e.preventDefault();
+  if(!isDrawing) return;
+  const p=getPos(e.touches[0]);
+  doBrush(p.x,p.y);
+  updateProgress();
+}
+
+function doBrush(x,y){
+  if(!STATE.currentAnimalId) return;
+  const sizes=[3,8,14,20];
+  const r=sizes[STATE.currentBrushSize-1]||3;
+  ctx2d.save();
+  ctx2d.globalAlpha=STATE.currentOpacity;
+  ctx2d.globalCompositeOperation='source-atop';
+  ctx2d.fillStyle=STATE.currentColor;
+  ctx2d.beginPath();ctx2d.arc(x,y,r,0,Math.PI*2);ctx2d.fill();
+  ctx2d.restore();
+}
+
+function addSparkle(x,y){
+  ['✨','⭐','💫'].forEach(s=>{
+    const el=document.createElement('div');
+    el.className='sparkle';el.textContent=s;
+    el.style.cssText=`left:${x+Math.random()*36-18}px;top:${y+Math.random()*36-18}px`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),1100);
+  });
+}
+
+function saveHistory(){
+  if(canvasHistory.length>=20) canvasHistory.shift();
+  canvasHistory.push(ctx2d.getImageData(0,0,CW,CH));
+}
+function undoLastAction(){
+  if(!canvasHistory.length){showToast('Nema akcija za poništiti');return;}
+  ctx2d.putImageData(canvasHistory.pop(),0,0);
+  updateProgress();
+  showToast('↩ Poništeno');
+}
+
+function resizeCanvas(){
+  const wrap=document.getElementById('canvas-wrap');
+  const sidebar=124, facts=188, navH=52, padding=16;
+  const aw=window.innerWidth-sidebar-facts-padding*2;
+  const ah=window.innerHeight-navH-80;
+  const scale=Math.min(aw/CW, ah/CH, 1);
+  const w=Math.floor(CW*scale), h=Math.floor(CH*scale);
+  wrap.style.width=w+'px'; wrap.style.height=h+'px';
+  canvas.style.width=w+'px'; canvas.style.height=h+'px';
+}
+window.addEventListener('resize',resizeCanvas);
+
+// ================================================
+//  FLOOD FILL
+// ================================================
+function floodFill(sx,sy,hex){
+  const d=ctx2d.getImageData(0,0,CW,CH),px=d.data;
+  const W=CW,H=CH;
+  const i4=(x,y)=>(y*W+x)*4;
+  const s=i4(sx,sy);
+  const sr=px[s],sg=px[s+1],sb=px[s+2],sa=px[s+3];
+  const fc=hex2rgb(hex,STATE.currentOpacity);
+  if(!fc) return;
+  // Don't fill outline
+  if(sr<40&&sg<40&&sb<40&&sa>150) return;
+  // Same color
+  if(sr===fc.r&&sg===fc.g&&sb===fc.b) return;
+  const T=40;
+  function match(idx){
+    return Math.abs(px[idx]-sr)<=T&&Math.abs(px[idx+1]-sg)<=T&&Math.abs(px[idx+2]-sb)<=T&&Math.abs(px[idx+3]-sa)<=T;
+  }
+  const visited=new Uint8Array(W*H);
+  const stack=new Int32Array(W*H*2);
+  let sp=0;
+  stack[sp++]=sx; stack[sp++]=sy;
+  while(sp>0){
+    const y=stack[--sp], x=stack[--sp];
+    if(x<0||x>=W||y<0||y>=H) continue;
+    const vi=y*W+x;
+    if(visited[vi]) continue;
+    visited[vi]=1;
+    const pi=vi*4;
+    if(!match(pi)) continue;
+    if(px[pi]<40&&px[pi+1]<40&&px[pi+2]<40&&px[pi+3]>130) continue;
+    px[pi]=fc.r;px[pi+1]=fc.g;px[pi+2]=fc.b;px[pi+3]=fc.a;
+    stack[sp++]=x+1;stack[sp++]=y;
+    stack[sp++]=x-1;stack[sp++]=y;
+    stack[sp++]=x;stack[sp++]=y+1;
+    stack[sp++]=x;stack[sp++]=y-1;
+  }
+  ctx2d.putImageData(d,0,0);
+}
+
+function hex2rgb(hex,op=1){
+  if(hex.length===4) hex='#'+hex[1]+hex[1]+hex[2]+hex[2]+hex[3]+hex[3];
+  return{r:parseInt(hex.slice(1,3),16),g:parseInt(hex.slice(3,5),16),b:parseInt(hex.slice(5,7),16),a:Math.round(op*255)};
+}
+
+// ================================================
+//  LOAD ANIMAL
+// ================================================
+function loadAnimal(id){
+  STATE.currentAnimalId=id;
+  canvasHistory=[];
+  const a=ANIMALS.find(x=>x.id===id);
+  document.getElementById('current-animal-name').textContent=a?'🐾 '+a.name:'🐾 Životinja';
+  document.getElementById('exhibit-btn').style.display='none';
+  renderSVGToCanvas(id);
+  fetchFacts(a?a.name:id);
+  updateProgress();
+  saveState();
+}
+
+function renderSVGToCanvas(id){
+  if(!ctx2d) return;
+  ctx2d.clearRect(0,0,CW,CH);
+  const svgStr=getAnimalSVG(id);
+  const blob=new Blob([svgStr],{type:'image/svg+xml'});
+  const url=URL.createObjectURL(blob);
+  const img=new Image();
+  img.onload=()=>{ctx2d.drawImage(img,0,0,CW,CH);URL.revokeObjectURL(url);updateProgress();};
+  img.onerror=()=>{URL.revokeObjectURL(url);};
+  img.src=url;
+}
+
+function resetColoring(){
+  if(!STATE.currentAnimalId) return;
+  canvasHistory=[];
+  renderSVGToCanvas(STATE.currentAnimalId);
+  document.getElementById('exhibit-btn').style.display='none';
+}
+
+// ================================================
+//  PROGRESS
+// ================================================
+function updateProgress(){
+  if(!STATE.currentAnimalId||!ctx2d) return;
+  const d=ctx2d.getImageData(0,0,CW,CH).data;
+  let col=0,tot=0;
+  for(let i=0;i<d.length;i+=4){
+    if(d[i+3]<10) continue;
+    if(d[i]<40&&d[i+1]<40&&d[i+2]<40&&d[i+3]>150) continue;
+    tot++;
+    if(!(d[i]>238&&d[i+1]>238&&d[i+2]>238)) col++;
+  }
+  const pct=tot>0?Math.round(col/tot*100):0;
+  document.getElementById('progress-label').textContent='Popunjeno: '+pct+'%';
+  document.getElementById('progress-fill').style.width=pct+'%';
+  if(pct>=80) document.getElementById('exhibit-btn').style.display='block';
+}
+
+// ================================================
+//  EXHIBIT
+// ================================================
+function exhibitDrawing(){
+  if(!STATE.currentAnimalId) return;
+  const imgData=canvas.toDataURL('image/png');
+  const a=ANIMALS.find(x=>x.id===STATE.currentAnimalId);
+  const dateStr=new Date().toLocaleDateString('hr-HR');
+  STATE.completedDrawings.push({
+    id:STATE.currentAnimalId+'_'+Date.now(),
+    animalId:STATE.currentAnimalId,
+    name:a?a.name:STATE.currentAnimalId,
+    imageData:imgData, date:dateStr
+  });
+  const coins=10;
+  STATE.coins+=coins;
+  STATE.visitorsCount+=Math.floor(Math.random()*12)+4;
+  document.getElementById('exhibit-btn').style.display='none';
+  playCoin();
+  showCoinAnim(window.innerWidth/2-40,window.innerHeight/2,coins);
+  updateCoinsUI();
+  checkPaletteUnlocks();
+  saveState();
+  showToast('🎉 +'+coins+' novčića! Crtež izložen!','coins');
+  const total=STATE.completedDrawings.length;
+  const unlocked=PALETTES.filter(p=>total>=p.req).length;
+  if(unlocked>=6){STATE.coins+=25;updateCoinsUI();setTimeout(()=>showToast('💎 +25 bonus novčića!','gold'),900);}
+}
+
+function checkPaletteUnlocks(){
+  const n=STATE.completedDrawings.length;
+  PALETTES.forEach(p=>{
+    if(p.id>0&&n>=p.req&&(n-1)<p.req){
+      playUnlock();
+      setTimeout(()=>showModal('🎉 Nova paleta!',`Čestitamo!\nOtključali ste ${p.icon} ${p.name}!\n\n${p.sub}`,'Odlično!'),600);
+    }
+  });
+}
+
+// ================================================
+//  COLORS
+// ================================================
+function getActivePalette(){
+  const n=STATE.completedDrawings.length;
+  let best=PALETTES[0];
+  for(const p of PALETTES){ if(n>=p.req&&p.id<=STATE.currentPalette) best=p; }
+  return best;
+}
+
+function renderColorGrid(){
+  const pal=getActivePalette();
+  const grid=document.getElementById('colors-grid');
+  grid.innerHTML='';
+  pal.colors.forEach(c=>{
+    const sw=document.createElement('div');
+    sw.className='color-swatch'+(c===STATE.currentColor?' selected':'');
+    sw.style.background=c;
+    if(c==='#ffffff') sw.style.border='2px solid #aaa';
+    sw.onclick=()=>{STATE.currentColor=c;document.querySelectorAll('.color-swatch').forEach(s=>s.classList.remove('selected'));sw.classList.add('selected');};
+    grid.appendChild(sw);
+  });
+  document.getElementById('palette-display-name').textContent=pal.icon+' '+pal.name;
+  document.getElementById('palette-display-sub').textContent=pal.sub;
+  document.getElementById('opacity-section').style.display=pal.hasOpacity?'block':'none';
+  document.getElementById('brush-section').style.display=pal.hasBrush?'block':'none';
+  const wrap=document.getElementById('canvas-wrap');
+  wrap.className='canvas-wrap'+(pal.id===3?' oil-effect':'');
+}
+
+function updateOpacity(v){STATE.currentOpacity=v/100;document.getElementById('opacity-val').textContent=v;}
+function setBrushSize(s){
+  STATE.currentBrushSize=s;
+  document.querySelectorAll('.brush-sz').forEach((b,i)=>b.classList.toggle('selected',i+1===s));
+}
+function setTool(t){
+  STATE.currentTool=t;
+  document.getElementById('tool-fill').classList.toggle('selected',t==='fill');
+  document.getElementById('tool-brush').classList.toggle('selected',t==='brush');
+  canvas.style.cursor=t==='fill'?'crosshair':'cell';
+}
+
+// ================================================
+//  FACTS
+// ================================================
+async function fetchFacts(name){
+  const el=document.getElementById('facts-container');
+  el.innerHTML='<div class="fact-loading">Učitavam zanimljivosti...</div>';
+  // Static facts per animal
+  const factsDB={
+    'Lav':['Lav može spavati do 20 sati dnevno!','Samo mužjaci lavovi imaju grivu.','Lavovi žive u skupinama zvane "krdo".','Rik lava čuje se na 8 km udaljenosti!','Lavice uglavnom love hranu za krdo.'],
+    'Slon':['Slonovi pamte put do vode i desetljećima!','Slon pije do 200 litara vode dnevno.','Slonovi oplakuju mrtve članove krda.','Slonovi ne mogu skakati!','Surla slona ima više od 40.000 mišića.'],
+    'Dupin':['Dupini spavaju s jednim okom otvorenim!','Dupini imaju vlastita "imena" — jedinstvene zvižduke.','Dupini mogu plivati 55 km/h.','Dupini su jedne od najinteligentnijih životinja.','Dupini se igraju s morskim organizmima.'],
+    'Leptir':['Leptiri okus osjećaju nogama!','Krila leptira prekrivena su sitnim ljuspicama.','Leptiri mogu vidjeti ultraljubičasto svjetlo.','Monarhov leptir migrira tisuće kilometara.','Leptiri žive samo 2-4 tjedna u odraslom obliku.'],
+    'Sova':['Sove mogu okrenuti glavu za 270°!','Sove imaju trokutaste uši skrivene pod perjem.','Sove lete gotovo bez ikakvog zvuka.','Sove mogu vidjeti u gotovo mraku.','Sove imaju 14 kostiju u vratu.'],
+    'Tigar':['Svaki tigar ima jedinstven uzorak pruga!','Tigrovi su odlični plivači.','Tigrovi love noću zahvaljujući noćnom vidu.','Tigrovi mogu skočiti 6 metara u daljinu.','Tigar je najveća mačka na svijetu.'],
+    'Jednorog':['Jednorog je nacionalni simbol Škotske!','Prema legendi, rog jednorog pročišćuje vodu.','Skupina jednoroga zove se "blagoslov".','Jednorog u bajkama simbolizira čistoću.','Rog jednoroga u mitologiji zove se "alicorn".'],
+    'Zmaj':['Zmajevi se pojavljuju u gotovo svim kulturama!','Kineski zmajevi donose sreću.','U europskim legendama zmajevi čuvaju blago.','Komodski varan zove se "zmaj".','Zmajevi su simboli snage i mudrosti.'],
+    'Kornjača':['Neke kornjače žive više od 150 godina!','Kornjače postoje od doba dinosaura.','Morska kornjača može zadržati dah sat vremena.','Spol kornjača određen je temperaturom gnijezda.','Kornjača može hodati brže nego što misliš!'],
+    'Papiga':['Papige mogu oponašati ljudski govor.','Neke papige žive 80 godina!','Papige imaju 4 prsta na svakoj nozi.','Papige su jako inteligentne — razumiju kontekst.','U divljini papige žive u jatima.'],
+  };
+  const fallback=[
+    `${name} je nevjerojatna životinja!`,
+    'Svaka životinja ima posebnu ulogu u prirodi.',
+    'Zaštita životinja važna je za planet.',
+    'Životinje komuniciraju na različite načine.',
+    'Bioraznolikost je blago koje treba čuvati.',
+  ];
+  const facts=factsDB[name]||fallback;
+  el.innerHTML=facts.map(f=>`<div class="fact-item">🐾 ${f}</div>`).join('');
+}
+
+// ================================================
+//  MUSEUM
+// ================================================
+function renderMuseum(){
+  const g=document.getElementById('museum-grid');
+  const d=STATE.completedDrawings;
+  document.getElementById('museum-count').textContent=d.length;
+  document.getElementById('museum-visitors').textContent=STATE.visitorsCount;
+  document.getElementById('visitor-display').textContent=STATE.visitorsCount;
+  document.getElementById('museum-palettes').textContent=PALETTES.filter(p=>d.length>=p.req).length;
+  if(!d.length){
+    g.innerHTML='<div class="museum-empty">Tvoj muzej je prazan.<br>Oboji prvu životinju i izloži je! 🎨</div>';
+    return;
+  }
+  g.innerHTML=d.map(p=>`
+    <div class="museum-frame" onclick="viewPiece('${p.id}')">
+      <div style="position:relative">
+        <img class="frame-img" src="${p.imageData}" alt="${p.name}"/>
+        <div class="spotlight"></div>
+      </div>
+      <div class="frame-label"><div class="frame-name">${p.name}</div><div class="frame-date">${p.date}</div></div>
+    </div>`).join('');
+}
+function viewPiece(id){
+  const p=STATE.completedDrawings.find(x=>x.id===id);
+  if(!p) return;
+  showModal('🖼 '+p.name,`Naslikano: ${p.date}\n\nOvo remek-djelo krasi tvoj muzej! 🎨`,'Zatvori');
+}
+
+// ================================================
+//  SHOP
+// ================================================
+function renderShop(){
+  const cats=[...new Set(ANIMALS.map(a=>a.cat))];
+  let html='';
+  for(const cat of cats){
+    html+=`<div class="shop-category-label">🌿 ${cat}</div><div class="shop-grid-row">`;
+    html+=ANIMALS.filter(a=>a.cat===cat).map(a=>{
+      const owned=STATE.unlockedAnimals.includes(a.id);
+      const canB=STATE.coins>=a.price&&!owned;
+      return `<div class="shop-item ${owned?'owned':!canB&&!owned?'no-coins':''}" onclick="${owned?`selectAndPaint('${a.id}')`:!canB?'':` buyAnimal('${a.id}')`}">
+        <svg class="shop-item-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+          ${getAnimalSVG(a.id).replace(/<svg[^>]*>/,'').replace('</svg>','')}
+        </svg>
+        <div class="shop-item-name">${a.name}</div>
+        ${owned?'<div class="shop-item-owned-badge">✅ Boji!</div>':`<div class="shop-item-price">🪙 ${a.price}</div>`}
+      </div>`;
+    }).join('');
+    html+='</div>';
+  }
+  document.getElementById('shop-content').innerHTML=html;
+}
+
+function buyAnimal(id){
+  const a=ANIMALS.find(x=>x.id===id);
+  if(!a) return;
+  if(STATE.unlockedAnimals.includes(id)){showToast('Već imaš ovu životinju!');return;}
+  if(STATE.coins<a.price){showToast('⚠️ Nemaš dovoljno novčića!');return;}
+  showModal('🐾 Kupi '+a.name+'?',
+    `Cijena: 🪙 ${a.price} novčića\nImaš: 🪙 ${STATE.coins} novčića`,
+    '✅ Kupi!','❌ Odustani',
+    ()=>{
+      STATE.coins-=a.price;
+      STATE.unlockedAnimals.push(id);
+      updateCoinsUI();saveState();renderShop();playUnlock();
+      showToast(`🎉 ${a.name} dodana u kolekciju!`,'gold');
+    }
+  );
+}
+
+function selectAndPaint(id){
+  showScreen('coloring');
+  loadAnimal(id);
+  const a=ANIMALS.find(x=>x.id===id);
+  showToast('🎨 Bojaj '+(a?a.name:'životinju')+'!');
+}
+
+// ================================================
+//  PALETTES SCREEN
+// ================================================
+function renderPalettes(){
+  const n=STATE.completedDrawings.length;
+  document.getElementById('palettes-list').innerHTML=PALETTES.map(p=>{
+    const unlocked=n>=p.req;
+    const isActive=STATE.currentPalette===p.id;
+    return `<div class="palette-card ${unlocked?'unlocked':'locked'}" style="${p.style};opacity:${unlocked?1:.6}">
+      <div class="palette-card-header">
+        <div class="palette-card-icon">${p.icon}</div>
+        <div class="palette-card-info">
+          <h3>${p.name}</h3>
+          <p>${p.sub}</p>
+          ${!unlocked?`<p class="palette-unlock-req">Treba ${p.req} crteža (imaš ${n})</p>`:''}
+        </div>
+      </div>
+      <div class="palette-colors-row">
+        ${p.colors.slice(0,16).map(c=>`<div class="p-color" style="background:${c}"></div>`).join('')}
+        ${p.colors.length>16?`<span style="color:rgba(255,255,255,.7);font-size:10px;align-self:center">+${p.colors.length-16}</span>`:''}
+      </div>
+      ${isActive?'<div class="palette-active-badge">✅ Aktivna</div>':''}
+      ${!unlocked?'<div class="palette-lock-badge">🔒</div>':''}
+      ${unlocked&&!isActive?`<button class="use-palette-btn" onclick="activatePalette(${p.id})">Koristi ovu paletu</button>`:''}
+      ${unlocked&&isActive?'<div style="color:#fff;font-size:11px;margin-top:8px;font-weight:700">✨ Ova paleta je aktivna!</div>':''}
+    </div>`;
+  }).join('');
+}
+
+function activatePalette(id){
+  const p=PALETTES[id];
+  if(STATE.completedDrawings.length<p.req){showToast('Nemaš dovoljno crteža!');return;}
+  STATE.currentPalette=id;
+  saveState();renderColorGrid();renderPalettes();playUnlock();
+  showToast(`🎨 ${p.icon} ${p.name} je sada aktivna!`,'gold');
+}
+
+// ================================================
+//  INIT
+// ================================================
+function init(){
+  loadState();
+  initCanvas();
+  updateCoinsUI();
+  renderColorGrid();
+  if(!STATE.currentAnimalId&&STATE.unlockedAnimals.length>0)
+    STATE.currentAnimalId=STATE.unlockedAnimals[0];
+
+  // Visitor increment
+  setInterval(()=>{
+    if(STATE.completedDrawings.length>0){
+      STATE.visitorsCount+=Math.floor(Math.random()*3)+1;
+      const el=document.getElementById('visitor-display');
+      if(el) el.textContent=STATE.visitorsCount;
+    }
+  },18000);
+}
+
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>

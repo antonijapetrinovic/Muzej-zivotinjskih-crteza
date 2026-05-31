@@ -1,45 +1,53 @@
-# [Project name]
+# Muzej Životinjskih Crteža
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Dječja web igra bojanja životinja u hrvatskom jeziku. Igrač boja SVG crtežine životinja, zarađuje novčiće, izlaže ih u muzeju i otključava nove palete.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/api-server run dev` — API server (port 8080)
+- Muzej igra: `artifacts/muzej: web` workflow (port 18432, preview `/`)
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- pnpm workspace, Node.js 24, TypeScript 5.9
+- Muzej igra: čisti vanilla HTML/CSS/JS u jednoj datoteci (`artifacts/muzej/index.html`)
+- API: Express 5, DB: PostgreSQL + Drizzle ORM
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/muzej/index.html` — **kompletna igra** (sve u jednoj datoteci: HTML+CSS+JS+SVG)
+- `artifacts/api-server/src/` — Express API server (za buduće backend funkcionalnosti)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Igra je implementirana kao čisti vanilla JS u `index.html` bez React frameworka
+- SVG životinje generirane su programatski u JS-u i renderiraju se na `<canvas>` element
+- Flood-fill algoritam koristi Int32Array stack i Uint8Array visited za performanse
+- Svo stanje igre sprema se u `localStorage` (`muzej_v2` + `muzej_gallery`)
+- Galerija (imageData) sprema se odvojeno od ostatka stanja radi veličine podataka
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Naslovnica**: džungla s animiranim listovima, bljeskajućim očima, SVG ilustracijom
+- **Bojanje**: 12 detaljnih SVG životinja + 88 generičkih; flood-fill + kist alat; poništi akcije
+- **Ekonomija**: 10 novčića po izloženom crtežu; kupovina novih životinja (100 ukupno)
+- **Muzej**: galerija sa zlatnim okvirima, reflektorom, brojačem posjetitelja
+- **Palete**: 6 paleta (otključavaju se na 0/20/40/60/80/100 crteža); 8–64 boje + efekti
+- **Zanimljivosti**: statički faktoid panel za svaku životinju
+- **Web Audio API**: zvukovi novčića, kista, otključavanja
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Jezik: hrvatski (hr)
+- Čisti HTML/CSS/JS bez frameworka — sve u jednoj HTML datoteci
+- Tematika: džungla, životinji, boje, muzej
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- SVG se renderira na canvas via Blob URL — ovo može biti sporo na mobitelu
+- localStorage ima limit ~5MB; za veliki broj slika galerija može biti puna
+- `canvas.toDataURL('image/png')` sprema full-res sliku — za 100+ crteža može biti problematično
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Vidi `pnpm-workspace` skill za strukturu monorepa
