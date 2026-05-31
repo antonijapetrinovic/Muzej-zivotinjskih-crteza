@@ -1114,10 +1114,6 @@ function updateCoinsUI(){document.getElementById('nav-coins').textContent=STATE.
 function enterGame(){
   document.getElementById('nav').classList.remove('hidden');
   showScreen('coloring');
-  if(STATE.unlockedAnimals.length>0){
-    const firstId=STATE.currentAnimalId||STATE.unlockedAnimals[0];
-    loadAnimal(firstId);
-  }
   playTone(523,.3,'sine',.2);
   setTimeout(()=>playTone(659,.3,'sine',.2),200);
 }
@@ -1565,6 +1561,8 @@ function init(){
   renderColorGrid();
   if(!STATE.currentAnimalId&&STATE.unlockedAnimals.length>0)
     STATE.currentAnimalId=STATE.unlockedAnimals[0];
+  // Pre-render first animal so canvas is ready when user enters
+  if(STATE.currentAnimalId) loadAnimal(STATE.currentAnimalId);
 
   // Visitor increment
   setInterval(()=>{
