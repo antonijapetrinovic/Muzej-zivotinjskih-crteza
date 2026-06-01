@@ -391,8 +391,9 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;overflow-x:hidden;b
         <canvas id="drawing-canvas" width="460" height="410"></canvas>
       </div>
       <div class="canvas-btns">
+        <button class="canvas-btn secondary" onclick="switchAnimal(-1)">◀ Prethodna</button>
         <button class="canvas-btn secondary" onclick="resetColoring()">🔄 Resetiraj</button>
-        <button class="canvas-btn secondary" onclick="showScreen('shop')">🐾 Kolekcija</button>
+        <button class="canvas-btn secondary" onclick="switchAnimal(1)">Sljedeća ▶</button>
         <button class="canvas-btn primary" id="exhibit-btn" onclick="exhibitDrawing()" style="display:none">🏛 Izloži!</button>
       </div>
     </div>
@@ -1577,6 +1578,14 @@ function renderSVGToCanvas(id){
   img.onload=()=>{ctx2d.drawImage(img,0,0,CW,CH);URL.revokeObjectURL(url);updateProgress();};
   img.onerror=()=>{URL.revokeObjectURL(url);};
   img.src=url;
+}
+
+function switchAnimal(dir){
+  const list=STATE.unlockedAnimals;
+  if(list.length===0) return;
+  const idx=list.indexOf(STATE.currentAnimalId);
+  const next=((idx===undefined?0:idx)+dir+list.length)%list.length;
+  loadAnimal(list[next]);
 }
 
 function resetColoring(){
