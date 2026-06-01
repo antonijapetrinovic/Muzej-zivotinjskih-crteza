@@ -150,6 +150,11 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;overflow-x:hidden;b
   box-shadow:0 0 0 2px #c8a060,0 8px 22px rgba(0,0,0,0.55),inset 0 0 8px rgba(0,0,0,0.4);
   overflow:hidden;cursor:pointer;transition:transform .18s;position:relative}
 .museum-frame:hover{transform:scale(1.04)}
+.frame-delete-btn{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;
+  background:rgba(180,30,30,0.85);border:2px solid #ff6b6b;color:#fff;font-size:13px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  opacity:0;transition:opacity .18s;z-index:10;line-height:1}
+.museum-frame:hover .frame-delete-btn{opacity:1}
 .spotlight{position:absolute;top:-36px;left:50%;transform:translateX(-50%);width:4px;height:36px;
   background:linear-gradient(180deg,rgba(255,255,160,0.7),transparent);box-shadow:0 0 18px 8px rgba(255,255,160,0.2)}
 .frame-img{width:100%;height:118px;object-fit:contain;background:#fffde7;display:block}
@@ -1780,6 +1785,7 @@ function renderMuseum(){
       <div style="position:relative">
         <img class="frame-img" src="${p.imageData}" alt="${p.name}"/>
         <div class="spotlight"></div>
+        <button class="frame-delete-btn" onclick="event.stopPropagation();deleteDrawing('${p.id}')" title="Izbriši crtež">🗑</button>
       </div>
       <div class="frame-label"><div class="frame-name">${p.name}</div><div class="frame-date">${p.date}</div></div>
     </div>`).join('');
@@ -1788,6 +1794,20 @@ function viewPiece(id){
   const p=STATE.completedDrawings.find(x=>x.id===id);
   if(!p) return;
   showModal('🖼 '+p.name,`Naslikano: ${p.date}\n\nOvo remek-djelo krasi tvoj muzej! 🎨`,'Zatvori');
+}
+function deleteDrawing(id){
+  const p=STATE.completedDrawings.find(x=>x.id===id);
+  if(!p) return;
+  showModal('🗑 Izbriši crtež?',
+    `"${p.name}" bit će trajno uklonjen iz muzeja.\nOva radnja se ne može poništiti.`,
+    '🗑 Izbriši','❌ Odustani',
+    ()=>{
+      STATE.completedDrawings=STATE.completedDrawings.filter(x=>x.id!==id);
+      saveState();
+      renderMuseum();
+      showToast('Crtež uklonjen iz muzeja.','#c0392b');
+    }
+  );
 }
 
 // ================================================
