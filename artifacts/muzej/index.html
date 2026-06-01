@@ -606,30 +606,30 @@ const ANIMALS=[
 const WIKI_TITLES={
   lav:'Lion',slon:'African_elephant',dupin:'Common_bottlenose_dolphin',
   leptir:'Butterfly',sova:'Owl',lisica:'Red_fox',pingvin:'Penguin',tigar:'Tiger',
-  jednorog:'Unicorn',zmaj:'Dragon',kornjaca:'Sea_turtle',papiga:'Parrot',
-  zec:'Rabbit',medvjed:'Brown_bear',vuk:'Gray_wolf',majmun:'Monkey',
-  zebra:'Plains_zebra',zirafa:'Giraffe',nosorog:'Rhinoceros',hippo:'Hippopotamus',
-  gepard:'Cheetah',rakun:'Raccoon',jelen:'Deer',kengur:'Red_kangaroo',koala:'Koala',
-  krokodil:'Crocodile',gusiter:'Lizard',zaba:'Frog',riba:'Fish',
-  hobotnica:'Octopus',morski_konj:'Seahorse',morska_zvijezda:'Starfish',
+  jednorog:'Unicorn',zmaj:'Dragon',kornjaca:'Sea_turtle',papiga:'African_grey_parrot',
+  zec:'European_rabbit',medvjed:'Brown_bear',vuk:'Gray_wolf',majmun:'Rhesus_macaque',
+  zebra:'Plains_zebra',zirafa:'Giraffe',nosorog:'White_rhinoceros',hippo:'Common_hippopotamus',
+  gepard:'Cheetah',rakun:'Raccoon',jelen:'Red_deer',kengur:'Red_kangaroo',koala:'Koala',
+  krokodil:'Nile_crocodile',gusiter:'Common_lizard',zaba:'Common_frog',riba:'Atlantic_salmon',
+  hobotnica:'Octopus',morski_konj:'Hippocampus_(genus)',morska_zvijezda:'Starfish',
   kit:'Blue_whale',morski_pas:'Great_white_shark',krab:'Crab',
-  ptica:'Bird',orao:'Eagle',flamingo:'Flamingo',tukan:'Toucan',
-  kameleon:'Chameleon',panda:'Giant_panda',grifon:'Griffin',
-  fenikas:'Phoenix_(mythology)',pelikan:'Pelican',tjulenj:'Seal_(animal)',
+  ptica:'Common_kingfisher',orao:'Bald_eagle',flamingo:'Greater_flamingo',tukan:'Toucan',
+  kameleon:'Veiled_chameleon',panda:'Giant_panda',
+  pelikan:'Great_white_pelican',tjulenj:'Harbor_seal',
   sob:'Reindeer',polmedvjed:'Polar_bear',lama:'Llama',emu:'Emu',
-  dingo:'Dingo',wombat:'Wombat',vjeverica:'Red_squirrel',mis:'Mouse',
-  jez:'Hedgehog',dabber:'Beaver',vidra:'Otter',jazavac:'Badger',
-  ris:'Eurasian_lynx',bison:'American_bison',gnu:'Wildebeest',impala:'Impala',
-  hijena:'Hyena',gekon:'Gecko',iguana:'Iguana',mravojed:'Anteater',
-  armadilo:'Armadillo',jaguar:'Jaguar',puma:'Cougar',anakonda:'Green_anaconda',
-  ara:'Scarlet_macaw',kentaur:'Centaur',morski_slon:'Elephant_seal',
-  jastog:'Lobster',meduza:'Jellyfish',orka:'Orca',dupincic:'Spinner_dolphin',
-  bumbar:'Bumblebee',pcela:'Honey_bee',pauk:'Spider',pijetao:'Rooster',
-  kokonos:'Chicken',guska:'Goose',konj:'Horse',krava:'Cattle',ovca:'Sheep',
-  svinja:'Pig',macka:'Cat',pas:'Dog',hamster:'Hamster',
-  paprat:'Scarlet_macaw',opica:'Chimpanzee',gorila:'Gorilla',
-  okapi:'Okapi',tapir:'Tapir',piranha:'Piranha',
-  kivi:'Kiwi',platipus:'Platypus',echidna:'Echidna',mamut:'Woolly_mammoth',
+  dingo:'Dingo',wombat:'Common_wombat',vjeverica:'Red_squirrel',mis:'House_mouse',
+  jez:'Western_European_hedgehog',dabber:'North_American_beaver',vidra:'Eurasian_otter',jazavac:'European_badger',
+  ris:'Eurasian_lynx',bison:'American_bison',gnu:'Blue_wildebeest',impala:'Impala_(antelope)',
+  hijena:'Spotted_hyena',gekon:'Leopard_gecko',iguana:'Green_iguana',mravojed:'Giant_anteater',
+  armadilo:'Nine-banded_armadillo',jaguar:'Jaguar',puma:'Cougar',anakonda:'Green_anaconda',
+  ara:'Scarlet_macaw',morski_slon:'Southern_elephant_seal',
+  jastog:'American_lobster',meduza:'Jellyfish',orka:'Orca',dupincic:'Spinner_dolphin',
+  bumbar:'Buff-tailed_bumblebee',pcela:'Western_honey_bee',pauk:'Garden_spider',pijetao:'Red_junglefowl',
+  kokonos:'Chicken',guska:'Canada_goose',konj:'Horse',krava:'Hereford_cattle',ovca:'Sheep',
+  svinja:'Domestic_pig',macka:'Cat',pas:'Dog',hamster:'Golden_hamster',
+  opica:'Chimpanzee',gorila:'Western_gorilla',
+  okapi:'Okapi',tapir:'South_American_tapir',piranha:'Red-bellied_piranha',
+  kivi:'Kiwi',platipus:'Platypus',echidna:'Short-beaked_echidna',mamut:'Woolly_mammoth',
 };
 
 const wikiCache={};
@@ -1157,6 +1157,42 @@ function getAnimalSVG(id){
 <circle cx="294" cy="189" r="9" fill="white" stroke="black" stroke-width="3"/>
 <path d="M138 218 Q250 198 362 218" fill="none" stroke="black" stroke-width="3"/>
 <path d="M118 248 Q250 228 382 248" fill="none" stroke="black" stroke-width="3"/>`,
+
+    hippo:`<ellipse cx="250" cy="355" rx="168" ry="108" fill="white" stroke="black" stroke-width="6"/>
+<rect x="142" y="175" width="216" height="152" rx="42" fill="white" stroke="black" stroke-width="5"/>
+<circle cx="168" cy="178" r="30" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="332" cy="178" r="30" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="196" cy="207" rx="17" ry="15" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="304" cy="207" rx="17" ry="15" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="198" cy="208" r="7" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="306" cy="208" r="7" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="250" cy="293" rx="70" ry="32" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="228" cy="289" rx="12" ry="9" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="272" cy="289" rx="12" ry="9" fill="white" stroke="black" stroke-width="3"/>
+<path d="M182 314 Q250 326 318 314" fill="none" stroke="black" stroke-width="4"/>
+<rect x="148" y="432" width="50" height="58" rx="16" fill="white" stroke="black" stroke-width="4"/>
+<rect x="208" y="437" width="50" height="58" rx="16" fill="white" stroke="black" stroke-width="4"/>
+<rect x="292" y="437" width="50" height="58" rx="16" fill="white" stroke="black" stroke-width="4"/>
+<rect x="352" y="432" width="50" height="58" rx="16" fill="white" stroke="black" stroke-width="4"/>`,
+
+    nosorog:`<ellipse cx="250" cy="352" rx="170" ry="102" fill="white" stroke="black" stroke-width="6"/>
+<ellipse cx="250" cy="215" rx="108" ry="92" fill="white" stroke="black" stroke-width="5"/>
+<ellipse cx="175" cy="152" rx="24" ry="32" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="325" cy="152" rx="24" ry="32" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="250,88 238,172 262,172" fill="white" stroke="black" stroke-width="4"/>
+<polygon points="250,170 243,193 257,193" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="207" cy="208" rx="17" ry="15" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="293" cy="208" rx="17" ry="15" fill="white" stroke="black" stroke-width="4"/>
+<circle cx="209" cy="209" r="7" fill="white" stroke="black" stroke-width="3"/>
+<circle cx="295" cy="209" r="7" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="250" cy="272" rx="58" ry="28" fill="white" stroke="black" stroke-width="4"/>
+<ellipse cx="228" cy="268" rx="11" ry="8" fill="white" stroke="black" stroke-width="3"/>
+<ellipse cx="272" cy="268" rx="11" ry="8" fill="white" stroke="black" stroke-width="3"/>
+<path d="M198 284 Q250 294 302 284" fill="none" stroke="black" stroke-width="3"/>
+<rect x="147" y="425" width="52" height="62" rx="15" fill="white" stroke="black" stroke-width="4"/>
+<rect x="208" y="430" width="52" height="62" rx="15" fill="white" stroke="black" stroke-width="4"/>
+<rect x="290" y="430" width="52" height="62" rx="15" fill="white" stroke="black" stroke-width="4"/>
+<rect x="351" y="425" width="52" height="62" rx="15" fill="white" stroke="black" stroke-width="4"/>`,
 
   };
 
