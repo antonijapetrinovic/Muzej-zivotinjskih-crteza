@@ -174,7 +174,10 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;overflow-x:hidden;b
 .shop-item:hover:not(.owned):not(.no-coins){border-color:var(--lightgreen);background:rgba(45,138,45,0.2);transform:translateY(-2px)}
 .shop-item.owned{border-color:var(--gold);background:rgba(255,215,0,0.07);cursor:default}
 .shop-item.no-coins{opacity:.52;cursor:not-allowed}
-.shop-item-svg{width:76px;height:76px;margin:0 auto 7px;display:block;background:#fffde7;border-radius:8px}
+.shop-item-img-wrap{position:relative;width:76px;height:76px;margin:0 auto 7px}
+.shop-item-svg{width:76px;height:76px;display:block;background:#fffde7;border-radius:8px}
+.shop-item-photo{position:absolute;inset:0;width:76px;height:76px;object-fit:cover;border-radius:8px;display:none}
+.shop-item-photo.loaded{display:block}
 .shop-item-name{color:#c8f0c8;font-size:11px;font-weight:700;margin-bottom:5px}
 .shop-item-price{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--gold);font-size:12px;font-weight:800}
 .shop-item-owned-badge{color:var(--gold);font-size:11px}
@@ -599,6 +602,62 @@ const ANIMALS=[
   {id:'echidna',name:'Ježonoša',price:25,cat:'Australija'},
   {id:'mamut',name:'Mamut',price:30,cat:'Bajka'},
 ];
+
+const WIKI_TITLES={
+  lav:'Lion',slon:'African_elephant',dupin:'Common_bottlenose_dolphin',
+  leptir:'Butterfly',sova:'Owl',lisica:'Red_fox',pingvin:'Penguin',tigar:'Tiger',
+  jednorog:'Unicorn',zmaj:'Dragon',kornjaca:'Sea_turtle',papiga:'Parrot',
+  zec:'Rabbit',medvjed:'Brown_bear',vuk:'Gray_wolf',majmun:'Monkey',
+  zebra:'Plains_zebra',zirafa:'Giraffe',nosorog:'Rhinoceros',hippo:'Hippopotamus',
+  gepard:'Cheetah',rakun:'Raccoon',jelen:'Deer',kengur:'Red_kangaroo',koala:'Koala',
+  krokodil:'Crocodile',gusiter:'Lizard',zaba:'Frog',riba:'Fish',
+  hobotnica:'Octopus',morski_konj:'Seahorse',morska_zvijezda:'Starfish',
+  kit:'Blue_whale',morski_pas:'Great_white_shark',krab:'Crab',
+  ptica:'Bird',orao:'Eagle',flamingo:'Flamingo',tukan:'Toucan',
+  kameleon:'Chameleon',panda:'Giant_panda',grifon:'Griffin',
+  fenikas:'Phoenix_(mythology)',pelikan:'Pelican',tjulenj:'Seal_(animal)',
+  sob:'Reindeer',polmedvjed:'Polar_bear',lama:'Llama',emu:'Emu',
+  dingo:'Dingo',wombat:'Wombat',vjeverica:'Red_squirrel',mis:'Mouse',
+  jez:'Hedgehog',dabber:'Beaver',vidra:'Otter',jazavac:'Badger',
+  ris:'Eurasian_lynx',bison:'American_bison',gnu:'Wildebeest',impala:'Impala',
+  hijena:'Hyena',gekon:'Gecko',iguana:'Iguana',mravojed:'Anteater',
+  armadilo:'Armadillo',jaguar:'Jaguar',puma:'Cougar',anakonda:'Green_anaconda',
+  ara:'Scarlet_macaw',kentaur:'Centaur',morski_slon:'Elephant_seal',
+  jastog:'Lobster',meduza:'Jellyfish',orka:'Orca',dupincic:'Spinner_dolphin',
+  bumbar:'Bumblebee',pcela:'Honey_bee',pauk:'Spider',pijetao:'Rooster',
+  kokonos:'Chicken',guska:'Goose',konj:'Horse',krava:'Cattle',ovca:'Sheep',
+  svinja:'Pig',macka:'Cat',pas:'Dog',hamster:'Hamster',
+  paprat:'Scarlet_macaw',opica:'Chimpanzee',gorila:'Gorilla',
+  okapi:'Okapi',tapir:'Tapir',piranha:'Piranha',
+  kivi:'Kiwi',platipus:'Platypus',echidna:'Echidna',mamut:'Woolly_mammoth',
+};
+
+const wikiCache={};
+
+async function fetchWikiImage(title){
+  if(!title) return null;
+  if(wikiCache[title]!==undefined) return wikiCache[title];
+  try{
+    const r=await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
+    if(!r.ok){wikiCache[title]=null;return null;}
+    const d=await r.json();
+    const url=d.thumbnail?.source||null;
+    wikiCache[title]=url;
+    return url;
+  }catch{wikiCache[title]=null;return null;}
+}
+
+async function loadShopImages(){
+  const imgs=document.querySelectorAll('.shop-item-photo[data-wiki]');
+  await Promise.all([...imgs].map(async img=>{
+    const url=await fetchWikiImage(img.dataset.wiki);
+    if(url){
+      img.src=url;
+      img.onload=()=>img.classList.add('loaded');
+      img.onerror=()=>{};
+    }
+  }));
+}
 
 // ================================================
 //  SVG ANIMAL DRAWINGS
@@ -1765,10 +1824,14 @@ function renderShop(){
     html+=ANIMALS.filter(a=>a.cat===cat).map(a=>{
       const owned=STATE.unlockedAnimals.includes(a.id);
       const canB=STATE.coins>=a.price&&!owned;
+      const wiki=WIKI_TITLES[a.id]||'';
       return `<div class="shop-item ${owned?'owned':!canB&&!owned?'no-coins':''}" onclick="${owned?`selectAndPaint('${a.id}')`:!canB?'':` buyAnimal('${a.id}')`}">
-        <svg class="shop-item-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
-          ${getAnimalSVG(a.id).replace(/<svg[^>]*>/,'').replace('</svg>','')}
-        </svg>
+        <div class="shop-item-img-wrap">
+          <svg class="shop-item-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            ${getAnimalSVG(a.id).replace(/<svg[^>]*>/,'').replace('</svg>','')}
+          </svg>
+          ${wiki?`<img class="shop-item-photo" data-wiki="${wiki}" alt="${a.name}">`:''}
+        </div>
         <div class="shop-item-name">${a.name}</div>
         ${owned?'<div class="shop-item-owned-badge">✅ Boji!</div>':`<div class="shop-item-price">🪙 ${a.price}</div>`}
       </div>`;
@@ -1776,6 +1839,7 @@ function renderShop(){
     html+='</div>';
   }
   document.getElementById('shop-content').innerHTML=html;
+  loadShopImages();
 }
 
 function buyAnimal(id){
