@@ -162,8 +162,6 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;overflow-x:hidden;b
 .frame-name{color:var(--gold);font-size:11px;font-weight:800}
 .frame-date{color:#a0826d;font-size:9px;margin-top:2px}
 .museum-empty{text-align:center;padding:40px;color:#a0826d;font-size:15px;line-height:1.7}
-.visitor-count{position:fixed;bottom:16px;right:16px;background:rgba(0,0,0,0.75);
-  border:2px solid var(--gold);border-radius:12px;padding:7px 14px;color:var(--gold);font-size:12px;z-index:100}
 
 /* SHOP */
 #screen-shop{flex-direction:column;background:linear-gradient(180deg,#071407,#0f1f0f);padding-top:52px}
@@ -417,7 +415,6 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;overflow-x:hidden;b
       <div class="museum-title-text">🏛 Moj Muzej</div>
       <div class="museum-stats">
         <div class="museum-stat">🖼 Crteža: <strong id="museum-count">0</strong></div>
-        <div class="museum-stat">👥 Posjetitelja: <strong id="museum-visitors">0</strong></div>
         <div class="museum-stat">🎨 Paleta: <strong id="museum-palettes">0</strong>/6</div>
       </div>
     </div>
@@ -428,7 +425,6 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;overflow-x:hidden;b
     </div>
     <div class="museum-floor"></div>
   </div>
-  <div class="visitor-count">👥 <span id="visitor-display">0</span> posjetitelja danas</div>
 </div>
 
 <!-- ========== SHOP ========== -->
@@ -1538,10 +1534,12 @@ function undoLastAction(){
 
 function resizeCanvas(){
   const wrap=document.getElementById('canvas-wrap');
-  const sidebar=124, facts=188, navH=52, padding=16;
+  const mobile=window.innerWidth<=580;
+  const sidebar=mobile?88:124, facts=mobile?0:188, navH=52, padding=mobile?8:16;
   const aw=window.innerWidth-sidebar-facts-padding*2;
-  const ah=window.innerHeight-navH-80;
-  const scale=Math.min(aw/CW, ah/CH, 1);
+  const ah=window.innerHeight-navH-(mobile?70:80);
+  const maxScale=mobile?2.5:1;
+  const scale=Math.min(aw/CW, ah/CH, maxScale);
   const w=Math.floor(CW*scale), h=Math.floor(CH*scale);
   wrap.style.width=w+'px'; wrap.style.height=h+'px';
   canvas.style.width=w+'px'; canvas.style.height=h+'px';
@@ -1773,8 +1771,6 @@ function renderMuseum(){
   const g=document.getElementById('museum-grid');
   const d=STATE.completedDrawings;
   document.getElementById('museum-count').textContent=d.length;
-  document.getElementById('museum-visitors').textContent=STATE.visitorsCount;
-  document.getElementById('visitor-display').textContent=STATE.visitorsCount;
   document.getElementById('museum-palettes').textContent=PALETTES.filter(p=>d.length>=p.req).length;
   if(!d.length){
     g.innerHTML='<div class="museum-empty">Tvoj muzej je prazan.<br>Oboji prvu životinju i izloži je! 🎨</div>';
